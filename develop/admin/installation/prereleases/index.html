@@ -34,6 +34,7 @@
         
         var pageToc = [
           {title: "Prerelease Opencast Packages and Containers", url: "#_top", children: [
+              {title: "Red Hat Based Distributions", url: "#red-hat-based-distributions" },
               {title: "Debian Based Distributions", url: "#debian-based-distributions" },
               {title: "Docker Images", url: "#docker-images" },
           ]},
@@ -96,24 +97,16 @@ anything other than a testing system.  Do not feed the only copy of your recordi
 packages may break their host operating system, and may eat your dog.  Do not feed these packages after midnight.
 </div>
 
-<!--
-Redhat Based Distributions
---------------------------
-
-Add a repository configuration containing the following to `/etc/yum.repos.d/opencast-unstable.repo`.  Note that the `el`
-version must match your distribution's version!
-
-    [opencast-unstable-noarch]
-    name = Opencast el 8 Repository - noarch
-    baseurl  = http://ci.opencast.org/rpms/unstable/el/8/oc-22/noarch
-    enabled  = 1
-    gpgcheck = 1
-    gpgkey = http://ci.opencast.org/keys/public-signing-key.gpg
-
-Note: This repo still requires the normal Opencast repository for dependencies (notably ffmpeg).  Configuration for
-these packages should follow the [standard instructions](../configuration/basic.md)
--->
-
+<h2 id="red-hat-based-distributions">Red Hat Based Distributions</h2>
+<p>Prerelease RPMs are published to the testing repository of the official Opencast RPM repository.  First, install the
+repository package for the upcoming version:</p>
+<pre><code class="language-sh">dnf install -y &quot;https://pkg.opencast.org/rpms/release/el/$(rpm -E %rhel)/oc-22/noarch/opencast-repository-22-1.el$(rpm -E %rhel).noarch.rpm&quot;
+</code></pre>
+<p>This installs the testing repository as well, but it is disabled by default.  Enable it with:</p>
+<pre><code class="language-sh">dnf config-manager --set-enabled opencast-testing opencast-testing-noarch
+</code></pre>
+<p>The testing repository is an additional repository and still requires the stable repository to be active.  Apart from
+that, installation and configuration follow the <a href="../rpm-el/">standard instructions</a>.</p>
 <h2 id="debian-based-distributions">Debian Based Distributions</h2>
 <p>First install the repository signing key with the following commands</p>
 <pre><code>curl http://ci.opencast.org/keys/public-signing-key.gpg | sudo gpg --no-default-keyring --keyring=/usr/share/keyrings/opencast-unstable.gpg --import -
