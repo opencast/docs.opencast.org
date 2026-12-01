@@ -1,55 +1,5 @@
-commit b038756323fbc3248dca761135840bfd4907ec76
-Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Fri Nov 27 14:18:12 2026 +0100
+commit 777835177c406ebbe410a1b380bcbc13317b0ced
+Author: Lars Kiesow <lkiesow@uos.de>
+Date:   Tue Dec 1 19:55:56 2026 +0100
 
-    Don't fail ingest with 500 if a media URL can't be fetched (#8339)
-    
-    If the ingest service could not fetch content from a URL a client
-    specified, e.g. because the host was unreachable or responded with an
-    error, the client got an HTTP 500, Opencast logged a full stack trace
-    and the failed job put the ingest service into the WARNING state.
-    
-    A URL which cannot be fetched is a problem of the request, though. The
-    ingest service now throws a dedicated MediaFetchException in this case,
-    marks the job as failed because of its data, which does not affect the
-    service state, and the REST endpoints respond with HTTP 400 and a single
-    warning in the log. Failures to store the downloaded content are still
-    treated as problems of the service.
-    
-    This also fixes a NullPointerException for URLs without file name
-    extension and without Content-Disposition header.
-    
-    Fixes #8322
-    
-    ### How to test this patch
-    
-    This should return an 500 internal server error + log a stack trace
-    without this patch and a 400 bad request with this patch:
-    ```
-    curl -i -u admin:opencast https://develop.opencast.org/ingest/addMediaPackage/fast  -F 'flavor=presenter/source' -F 'mediaUri=https://invalid.example.com/video.mp4'  -F title=Test
-    ```
-    
-    ### AI Usage
-    
-    Used Claude Opus 5.5
-    
-    ### Your pull request should…
-    
-    * [x] have a concise title
-    * [x] [close an accompanying
-    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
-    if one exists
-    * [x] [be against the correct
-    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [x] include migration scripts and documentation, if appropriate
-    * [x] pass automated tests
-    * [x] have a clean commit history
-    * [x] does not incorrectly update the submodules
-    * [x] [have proper commit messages (title and body) for all
-    commits](https://medium.com/@steveamaza/e028865e5791)
-    * [x] explain why it needs to be merged into the legacy branch, if it is
-    targeting the legacy branch
-    * [x] include a [release
-    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
-    if a feature, or supports a feature (ie, backend part of a frontend
-    feature)
+    Merge remote-tracking branch 'upstream/r/20.x' into r/21.x
