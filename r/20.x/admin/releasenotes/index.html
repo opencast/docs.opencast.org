@@ -34,6 +34,7 @@
         
         var pageToc = [
           {title: "Opencast 20: Release Notes", url: "#_top", children: [
+              {title: "Opencast 20.8", url: "#opencast-208" },
               {title: "Opencast 20.7", url: "#opencast-207" },
               {title: "Opencast 20.6", url: "#opencast-206" },
               {title: "Opencast 20.5", url: "#opencast-205" },
@@ -95,6 +96,12 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="opencast-20-release-notes">Opencast 20: Release Notes</h1>
+<h2 id="opencast-208">Opencast 20.8</h2>
+<p>This version fixes the login redirect for anonymous users opening protected <code>index.html</code> pages, e.g. of the editor or
+Studio. Instead of being sent to the login page, they got an HTTP 403 error
+(<a href="https://github.com/opencast/opencast/issues/8368">#8368</a>).
+If you maintain your own security configuration in <code>etc/security/</code>, change the entry <code>**/index.html</code> in the list
+<code>redirectingPathPatterns</code> to <code>/**/index.html</code>.</p>
 <h2 id="opencast-207">Opencast 20.7</h2>
 <p>This version fixes a bug introduced with the security fixes in Opencast 20.6:</p>
 <ul>
