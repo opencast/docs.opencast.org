@@ -1,17 +1,21 @@
-commit d3a43996c1b1dbb3e5cd51d5cd14324fe699a38a
+commit a6fdf1a2168031c6e2c6a4a146855fa60c1e0bf4
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Tue Dec 1 13:48:12 2026 +0100
+Date:   Tue Dec 1 13:56:10 2026 +0100
 
-    Build copy operation target paths with the file API (#8358)
+    Remove deprecated URL helpers from UrlSupport (#8354)
     
-    The copy workflow operation built its target file paths with
-    UrlSupport.concat, a helper meant for URL path segments. That only
-    worked because its URL rules happen to produce valid paths on Unix. Use
-    new File(directory, name) instead, which behaves the same for the
-    relevant cases (trailing or duplicate slashes, a leading slash in the
-    target filename) without depending on URL handling.
+    The `url(...)` helpers in `UrlSupport` relied on the `java.net.URL`
+    constructors deprecated since Java 20. Instead of rewriting them, they
+    are removed and their few callers now handle their own input:
     
-    Fixes #8356
+    - OAI-PMH metadata formats return their schema location as `URI`.
+    - The engage publication operation parses `server.url` via `URI`.
+    - The composite operation opens a local watermark via `URI`. Values with
+    characters not allowed in URIs (e.g. unencoded spaces) are now rejected.
+    - The REST test environment builds its URLs as plain strings, since
+    tests pass path templates which are no valid URIs.
+    
+    Fixes #8331
     
     ### AI Usage
     
@@ -26,7 +30,7 @@ Date:   Tue Dec 1 13:48:12 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
+    * [x] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
