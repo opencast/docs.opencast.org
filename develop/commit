@@ -1,21 +1,21 @@
-commit a6fdf1a2168031c6e2c6a4a146855fa60c1e0bf4
-Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Tue Dec 1 13:56:10 2026 +0100
+commit 45e1c42961d5178ae04e8ef5fbf817edc0ffc39c
+Author: Lars Kiesow <lkiesow@uos.de>
+Date:   Tue Dec 1 19:43:15 2026 +0100
 
-    Remove deprecated URL helpers from UrlSupport (#8354)
+    Document current release schedule and support period (#8439)
     
-    The `url(...)` helpers in `UrlSupport` relied on the `java.net.URL`
-    constructors deprecated since Java 20. Instead of rewriting them, they
-    are removed and their few callers now handle their own input:
+    Since Opencast 20, major releases happen in mid-May and mid-November
+    instead of June and December. This was decided in the proposal "Shift
+    Release Schedule by a Month" but never made it into the documentation.
     
-    - OAI-PMH metadata formats return their schema location as `URI`.
-    - The engage publication operation parses `server.url` via `URI`.
-    - The composite operation opens a local watermark via `URI`. Values with
-    characters not allowed in URIs (e.g. unencoded spaces) are now rejected.
-    - The REST test environment builds its URLs as plain strings, since
-    tests pass path templates which are no valid URIs.
-    
-    Fixes #8331
+    - Admin guide: Add the release schedule to the supported versions page,
+    state the support period rule explicitly and replace the outdated
+    Opencast 5/6/7 example with a current one.
+    - Development process: Replace the outdated 9.5 month time span and the
+    Opencast 7 example schedule, and explain when there are three active
+    release branches.
+    - Release manager guide: Replace the misleading 6 month time span with
+    the actual schedule and link to the development process.
     
     ### AI Usage
     
