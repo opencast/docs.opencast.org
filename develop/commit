@@ -1,36 +1,17 @@
-commit 329a63f98b84ae879342d69ff6fff46cb9cf4eae
+commit d3a43996c1b1dbb3e5cd51d5cd14324fe699a38a
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Tue Dec 1 12:45:32 2026 +0100
+Date:   Tue Dec 1 13:48:12 2026 +0100
 
-    Simplify UrlSupport.concat (#8360)
+    Build copy operation target paths with the file API (#8358)
     
-    UrlSupport.concat treated every part as a path and tried to normalize
-    the whole result: it replaced file separators, collapsed double slashes
-    and added or removed slashes around empty parts. This mangled query
-    strings, turned relative paths into absolute ones for an empty prefix,
-    added a trailing slash for an empty suffix, and the double slash removal
-    did not even work reliably since removeDoubleSeparator skipped double
-    slashes close to the start of a URL.
+    The copy workflow operation built its target file paths with
+    UrlSupport.concat, a helper meant for URL path segments. That only
+    worked because its URL rules happen to produce valid paths on Unix. Use
+    new File(directory, name) instead, which behaves the same for the
+    relevant cases (trailing or duplicate slashes, a leading slash in the
+    target filename) without depending on URL handling.
     
-    concat is now a single varargs method that only makes sure there is
-    exactly one slash between two consecutive parts and ignores null or
-    empty parts. Slashes within a part are left untouched. For the inputs
-    callers pass in practice, the result stays the same. Only double slashes
-    within a part, for example in a query string passed through RemoteBase
-    or in a configured URL, are now preserved instead of being collapsed.
-    
-    - Remove the unused overloads concat(String, String, boolean) and
-    concat(List), and let concat(String...) cover concat(String, String).
-    - Remove removeDoubleSeparator. Its only remaining user, the OAI-PMH
-    server, now collapses slashes in the request path with a simple regular
-    expression.
-    - Remove Strings.asStringNull, which is no longer used.
-    - Fix the Location headers of the incident and user tracking endpoints,
-    which passed ".xml" as separate part and ended up with URLs like
-    .../5/.xml, and test the one of the user tracking endpoint.
-    
-    Fixes #8357
-    Fixes #8359
+    Fixes #8356
     
     ### AI Usage
     
@@ -38,21 +19,21 @@ Date:   Tue Dec 1 12:45:32 2026 +0100
     
     ### Your pull request should…
     
-    * [ ] have a concise title
-    * [ ] [close an accompanying
+    * [x] have a concise title
+    * [x] [close an accompanying
     issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
     if one exists
-    * [ ] [be against the correct
+    * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [ ] include migration scripts and documentation, if appropriate
+    * [x] include migration scripts and documentation, if appropriate
     * [ ] pass automated tests
-    * [ ] have a clean commit history
-    * [ ] does not incorrectly update the submodules
-    * [ ] [have proper commit messages (title and body) for all
+    * [x] have a clean commit history
+    * [x] does not incorrectly update the submodules
+    * [x] [have proper commit messages (title and body) for all
     commits](https://medium.com/@steveamaza/e028865e5791)
-    * [ ] explain why it needs to be merged into the legacy branch, if it is
+    * [x] explain why it needs to be merged into the legacy branch, if it is
     targeting the legacy branch
-    * [ ] include a [release
+    * [x] include a [release
     note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
     if a feature, or supports a feature (ie, backend part of a frontend
     feature)
