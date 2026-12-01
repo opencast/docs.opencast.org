@@ -1,16 +1,29 @@
-commit 96ae2ba4dbfa674f4cfd314b59f263737d157b1c
-Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sun Nov 29 00:47:35 2026 +0100
+commit 428af890ffcef3c5e7140f2f05cf417a2f53b4a6
+Author: Arne Wilken <Arnei@users.noreply.github.com>
+Date:   Tue Dec 1 12:32:43 2026 +0100
 
-    Drop RPM packages for Enterprise Linux 8 (#8423)
+    Fix clearing the OpenSearch index if a sub-index is missing (#8361)
     
-    Starting with Opencast 22, RPM packages are provided for Enterprise
-    Linux 9 and 10 only. Stop creating EL8 repositories for new versions and
-    update the documentation accordingly.
+    All sub-indices are deleted with a single request. If one of them did
+    not exist, OpenSearch rejected the whole request with a 404, nothing was
+    deleted and the index was not re-created. The error was only logged, so
+    an index rebuild would silently write on top of stale data.
     
-    The prerelease documentation now describes how to get prerelease RPMs
-    from the testing repository of the official RPM repository instead of
-    the outdated, commented-out instructions for the old CI repository.
+    Missing sub-indices are now ignored when deleting, the index is always
+    re-created, and failures are passed on to the caller instead of being
+    swallowed.
+    
+    Fixes #8346
+    
+    
+    ### How to test this patch
+    
+    Delete one index manually before clearing the index via Opencast. That
+    should now work.
+    
+    ### AI Usage
+    
+    used Claude Opus 5.5
     
     ### Your pull request should…
     
@@ -21,7 +34,7 @@ Date:   Sun Nov 29 00:47:35 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [x] pass automated tests
+    * [ ] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
