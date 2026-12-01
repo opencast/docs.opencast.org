@@ -1,47 +1,58 @@
-commit 428af890ffcef3c5e7140f2f05cf417a2f53b4a6
+commit 329a63f98b84ae879342d69ff6fff46cb9cf4eae
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Tue Dec 1 12:32:43 2026 +0100
+Date:   Tue Dec 1 12:45:32 2026 +0100
 
-    Fix clearing the OpenSearch index if a sub-index is missing (#8361)
+    Simplify UrlSupport.concat (#8360)
     
-    All sub-indices are deleted with a single request. If one of them did
-    not exist, OpenSearch rejected the whole request with a 404, nothing was
-    deleted and the index was not re-created. The error was only logged, so
-    an index rebuild would silently write on top of stale data.
+    UrlSupport.concat treated every part as a path and tried to normalize
+    the whole result: it replaced file separators, collapsed double slashes
+    and added or removed slashes around empty parts. This mangled query
+    strings, turned relative paths into absolute ones for an empty prefix,
+    added a trailing slash for an empty suffix, and the double slash removal
+    did not even work reliably since removeDoubleSeparator skipped double
+    slashes close to the start of a URL.
     
-    Missing sub-indices are now ignored when deleting, the index is always
-    re-created, and failures are passed on to the caller instead of being
-    swallowed.
+    concat is now a single varargs method that only makes sure there is
+    exactly one slash between two consecutive parts and ignores null or
+    empty parts. Slashes within a part are left untouched. For the inputs
+    callers pass in practice, the result stays the same. Only double slashes
+    within a part, for example in a query string passed through RemoteBase
+    or in a configured URL, are now preserved instead of being collapsed.
     
-    Fixes #8346
+    - Remove the unused overloads concat(String, String, boolean) and
+    concat(List), and let concat(String...) cover concat(String, String).
+    - Remove removeDoubleSeparator. Its only remaining user, the OAI-PMH
+    server, now collapses slashes in the request path with a simple regular
+    expression.
+    - Remove Strings.asStringNull, which is no longer used.
+    - Fix the Location headers of the incident and user tracking endpoints,
+    which passed ".xml" as separate part and ended up with URLs like
+    .../5/.xml, and test the one of the user tracking endpoint.
     
-    
-    ### How to test this patch
-    
-    Delete one index manually before clearing the index via Opencast. That
-    should now work.
+    Fixes #8357
+    Fixes #8359
     
     ### AI Usage
     
-    used Claude Opus 5.5
+    Used Claude Opus 5.5
     
     ### Your pull request should…
     
-    * [x] have a concise title
-    * [x] [close an accompanying
+    * [ ] have a concise title
+    * [ ] [close an accompanying
     issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
     if one exists
-    * [x] [be against the correct
+    * [ ] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [x] include migration scripts and documentation, if appropriate
+    * [ ] include migration scripts and documentation, if appropriate
     * [ ] pass automated tests
-    * [x] have a clean commit history
-    * [x] does not incorrectly update the submodules
-    * [x] [have proper commit messages (title and body) for all
+    * [ ] have a clean commit history
+    * [ ] does not incorrectly update the submodules
+    * [ ] [have proper commit messages (title and body) for all
     commits](https://medium.com/@steveamaza/e028865e5791)
-    * [x] explain why it needs to be merged into the legacy branch, if it is
+    * [ ] explain why it needs to be merged into the legacy branch, if it is
     targeting the legacy branch
-    * [x] include a [release
+    * [ ] include a [release
     note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
     if a feature, or supports a feature (ie, backend part of a frontend
     feature)
