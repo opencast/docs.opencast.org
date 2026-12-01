@@ -1,183 +1,623 @@
-commit d731ff8e4bc74d8c3bb818b6864b7dfa69e4386f
+commit e88f756a93eb55776141c03597292d3fb30236ba
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Tue Dec 1 20:04:48 2026 +0100
+Date:   Tue Dec 1 20:36:07 2026 +0100
 
-    Bump org.apache.maven.plugins:maven-surefire-report-plugin from 3.6.0 to 3.6.1 (#8446)
+    Bump the lti-minor-and-patch group in /modules/lti with 4 updates (#8440)
     
-    Bumps
-    [org.apache.maven.plugins:maven-surefire-report-plugin](https://github.com/apache/maven-surefire)
-    from 3.6.0 to 3.6.1.
+    Bumps the lti-minor-and-patch group in /modules/lti with 4 updates:
+    [i18next](https://github.com/i18next/i18next),
+    [@types/node](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/node),
+    [@types/react](https://github.com/DefinitelyTyped/DefinitelyTyped/tree/HEAD/types/react)
+    and [vite](https://github.com/vitejs/vite/tree/HEAD/packages/vite).
+    
+    Updates `i18next` from 27.2.7 to 27.2.10
     <details>
     <summary>Release notes</summary>
     <p><em>Sourced from <a
-    href="https://github.com/apache/maven-surefire/releases">org.apache.maven.plugins:maven-surefire-report-plugin's
+    href="https://github.com/i18next/i18next/releases">i18next's
     releases</a>.</em></p>
     <blockquote>
-    <h2>3.6.1</h2>
+    <h2>v27.2.10</h2>
+    <ul>
+    <li>fix: a formatter option that is empty or only whitespace in quotes
+    stays a string instead of becoming <code>NaN</code>: <code>{{name,
+    join(separator: ' ')}}</code> passes <code>' '</code> to the formatter,
+    so a custom <code>join</code> writes &quot;Anna Smith&quot; instead of
+    &quot;AnnaNaNSmith&quot;. Thanks <a
+    href="https://github.com/arba-octo"><code>@​arba-octo</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2485">#2485</a>)</li>
+    <li>perf: <code>t()</code> runs the natural-language key check only for
+    a key that contains the namespace separator, instead of twice on every
+    call. With the default separators <code>t()</code> is about 30% faster;
+    the results do not change. Thanks <a
+    href="https://github.com/ximex"><code>@​ximex</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2486">#2486</a>)</li>
+    <li>perf: without <code>debug</code>, <code>t()</code> looks a missing
+    key up once instead of twice. The second lookup only fed the debug
+    warning about flat JSON, so output and logs do not change. Thanks <a
+    href="https://github.com/ximex"><code>@​ximex</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2487">#2487</a>)</li>
+    </ul>
+    <h2>v27.2.9</h2>
+    <ul>
+    <li>fix: <code>t('item', { count: 2n })</code> picks the plural form
+    instead of throwing <code>TypeError: Cannot convert a BigInt value to a
+    number</code>: a BigInt <code>count</code> (as some database drivers
+    return for <code>COUNT(*)</code>) is converted to a number for
+    <code>Intl.PluralRules</code>, <code>{{count}}</code> still gets the
+    BigInt, and <code>0n</code> looks up <code>_zero</code> like
+    <code>0</code>. Above <code>Number.MAX_SAFE_INTEGER</code> the form
+    follows the rounded number. Thanks <a
+    href="https://github.com/Asimmimx"><code>@​Asimmimx</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2484">#2484</a>)</li>
+    </ul>
+    <h2>v27.2.8</h2>
+    <ul>
+    <li>fix(types): a <code>t()</code> call with <code>context</code> looks
+    the key up along its own path in the namespace it names, instead of
+    matching it against every key of every namespace. With several large
+    namespaces each such call cost up to millions of type instantiations and
+    could fail with TS2589, a literal <code>context: 'x'</code> soonest. A
+    context value without a key is still an error, as since 25.9.0 (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2482">#2482</a>)</li>
+    <li>fix: a language code without subtags gets its language part in the
+    same casing as a code with subtags: with <code>supportedLngs:
+    ['en-US']</code>, <code>'EN'</code> (from <code>?lng=EN</code> or a
+    capitalised cookie) matches <code>'en-US'</code> like <code>'en'</code>
+    and <code>'EN-GB'</code> already did, instead of falling back to
+    <code>fallbackLng</code>, and <code>dir('AR')</code> returns
+    <code>'rtl'</code> where <code>Intl.Locale</code> has no
+    <code>getTextInfo()</code>. Thanks <a
+    href="https://github.com/anishkun"><code>@​anishkun</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2483">#2483</a>)</li>
+    <li>fix: <code>dir()</code> also returns <code>'rtl'</code> for
+    <code>'AR'</code> or <code>'AR-EG'</code> with <code>cleanCode:
+    false</code> where <code>Intl.Locale</code> has no
+    <code>getTextInfo()</code> (Node.js 22, some browsers)</li>
+    </ul>
+    </blockquote>
+    </details>
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/i18next/i18next/blob/master/CHANGELOG.md">i18next's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>27.2.10</h2>
+    <ul>
+    <li>fix: a formatter option that is empty or only whitespace in quotes
+    stays a string instead of becoming <code>NaN</code>: <code>{{name,
+    join(separator: ' ')}}</code> passes <code>' '</code> to the formatter,
+    so a custom <code>join</code> writes &quot;Anna Smith&quot; instead of
+    &quot;AnnaNaNSmith&quot;. Thanks <a
+    href="https://github.com/arba-octo"><code>@​arba-octo</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2485">#2485</a>)</li>
+    <li>perf: <code>t()</code> runs the natural-language key check only for
+    a key that contains the namespace separator, instead of twice on every
+    call. With the default separators <code>t()</code> is about 30% faster;
+    the results do not change. Thanks <a
+    href="https://github.com/ximex"><code>@​ximex</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2486">#2486</a>)</li>
+    <li>perf: without <code>debug</code>, <code>t()</code> looks a missing
+    key up once instead of twice. The second lookup only fed the debug
+    warning about flat JSON, so output and logs do not change. Thanks <a
+    href="https://github.com/ximex"><code>@​ximex</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2487">#2487</a>)</li>
+    </ul>
+    <h2>27.2.9</h2>
+    <ul>
+    <li>fix: <code>t('item', { count: 2n })</code> picks the plural form
+    instead of throwing <code>TypeError: Cannot convert a BigInt value to a
+    number</code>: a BigInt <code>count</code> (as some database drivers
+    return for <code>COUNT(*)</code>) is converted to a number for
+    <code>Intl.PluralRules</code>, <code>{{count}}</code> still gets the
+    BigInt, and <code>0n</code> looks up <code>_zero</code> like
+    <code>0</code>. Above <code>Number.MAX_SAFE_INTEGER</code> the form
+    follows the rounded number. Thanks <a
+    href="https://github.com/Asimmimx"><code>@​Asimmimx</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2484">#2484</a>)</li>
+    </ul>
+    <h2>27.2.8</h2>
+    <ul>
+    <li>fix(types): a <code>t()</code> call with <code>context</code> looks
+    the key up along its own path in the namespace it names, instead of
+    matching it against every key of every namespace. With several large
+    namespaces each such call cost up to millions of type instantiations and
+    could fail with TS2589, a literal <code>context: 'x'</code> soonest. A
+    context value without a key is still an error, as since 25.9.0 (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2482">#2482</a>)</li>
+    <li>fix: a language code without subtags gets its language part in the
+    same casing as a code with subtags: with <code>supportedLngs:
+    ['en-US']</code>, <code>'EN'</code> (from <code>?lng=EN</code> or a
+    capitalised cookie) matches <code>'en-US'</code> like <code>'en'</code>
+    and <code>'EN-GB'</code> already did, instead of falling back to
+    <code>fallbackLng</code>, and <code>dir('AR')</code> returns
+    <code>'rtl'</code> where <code>Intl.Locale</code> has no
+    <code>getTextInfo()</code>. Thanks <a
+    href="https://github.com/anishkun"><code>@​anishkun</code></a> (<a
+    href="https://redirect.github.com/i18next/i18next/pull/2483">#2483</a>)</li>
+    <li>fix: <code>dir()</code> also returns <code>'rtl'</code> for
+    <code>'AR'</code> or <code>'AR-EG'</code> with <code>cleanCode:
+    false</code> where <code>Intl.Locale</code> has no
+    <code>getTextInfo()</code> (Node.js 22, some browsers)</li>
+    </ul>
+    </blockquote>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/7839a3b0006255e98c3cdd1bf28c1fbac7f278bb"><code>7839a3b</code></a>
+    27.2.10</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/a3d827265a5af209d685f88070c6e543b50ba055"><code>a3d8272</code></a>
+    changelog for 27.2.10</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/b36d5e7170b0605c32dbb15d4f9d7a7d570f7594"><code>b36d5e7</code></a>
+    changelog: <a
+    href="https://redirect.github.com/i18next/i18next/issues/2485">#2485</a>,
+    <a
+    href="https://redirect.github.com/i18next/i18next/issues/2486">#2486</a>
+    and <a
+    href="https://redirect.github.com/i18next/i18next/issues/2487">#2487</a>
+    under Unreleased</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/574342994733054225c6da748a5b04a318d62155"><code>5743429</code></a>
+    perf: look a missing key up only once when debug is off (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2487">#2487</a>)</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/78fe071619189b30f12c08aab5a842d41ef497f1"><code>78fe071</code></a>
+    perf: run the natural-language key check only for a key with the
+    namespace se...</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/4c02a177fefd8263229207498361d420709af0e6"><code>4c02a17</code></a>
+    fix: keep blank formatter options as strings (<a
+    href="https://redirect.github.com/i18next/i18next/issues/2485">#2485</a>)</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/83e6f680ab2bfda438888f251990fb6f7a639869"><code>83e6f68</code></a>
+    contributing: point to the organisation's page for what we merge and how
+    we r...</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/add2f77109d1daa0a59a9b78133296ac5bb4e35c"><code>add2f77</code></a>
+    27.2.9</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/dcc1487abb3a302d93411ba06a40afba3efafdb7"><code>dcc1487</code></a>
+    changelog for 27.2.9</li>
+    <li><a
+    href="https://github.com/i18next/i18next/commit/09335895f13448542932ee96990e721dcde2118f"><code>0933589</code></a>
+    changelog: <a
+    href="https://redirect.github.com/i18next/i18next/issues/2484">#2484</a>
+    under Unreleased</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/i18next/i18next/compare/v27.2.7...v27.2.10">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `@types/node` from 26.6.7 to 26.6.11
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li>See full diff in <a
+    href="https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/node">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `@types/react` from 19.3.1 to 19.3.3
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li>See full diff in <a
+    href="https://github.com/DefinitelyTyped/DefinitelyTyped/commits/HEAD/types/react">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `vite` from 8.3.8 to 8.4.0
+    <details>
+    <summary>Release notes</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/vitejs/vite/releases">vite's
+    releases</a>.</em></p>
+    <blockquote>
+    <h2>v8.4.0</h2>
+    <h3>Features</h3>
+    <ul>
+    <li>add plugin name to hook errors (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24107">#24107</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/40475e51e785e470b09a67b23d66487649b32226">40475e5</a>)</li>
+    <li>add plugin name to module hook errors (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24151">#24151</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312">e1e1ac8</a>)</li>
+    <li>add <code>environment.addSafeModule</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23974">#23974</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e0fe98a050db0fcfa04c24a09b7d8f72dbbf68e1">e0fe98a</a>)</li>
+    <li>add <code>server.fs.strict: 'extended'</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23972">#23972</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e4babd7262256a3c5c383109eb7f7d489760faf5">e4babd7</a>)</li>
+    <li><strong>build:</strong> include worker chunks in manifest (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23699">#23699</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/bc6e03c1d7eb5c2a7e202cd25d9ca1512cd06f6f">bc6e03c</a>)</li>
+    <li><strong>build:</strong> support retrying failed CSS preloads (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23710">#23710</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/2155e125cac5792785a485759ecc0e8af18f0438">2155e12</a>)</li>
+    <li><strong>cli:</strong> omit <code>-0</code> suffix from the first
+    profile file name (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23490">#23490</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c64ba40bc5951eebc266aea4609277e566db3c3c">c64ba40</a>)</li>
+    <li><strong>css:</strong> skip emitting empty CSS files (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24059">#24059</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c5be55f571e418992fd39f34267ec4929e79d014">c5be55f</a>)</li>
+    <li><strong>css:</strong> support subpath imports in CSS
+    <code>url()</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23869">#23869</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c110663facf21a8cee199d1c668908e919d6218e">c110663</a>)</li>
+    <li><strong>environment:</strong> expose build manifest on build
+    environment (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23292">#23292</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/4db98449a802abd67a6975fb4fdf260fa8f82979">4db9844</a>)</li>
+    <li>migrate to <code>dev.sourcemap.css</code> from
+    <code>css.devSourcemap</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23765">#23765</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/76cb51bba1a8988b00a5becae5829c3e7a49d9ab">76cb51b</a>)</li>
+    <li><strong>module-runner:</strong> align stacktrace with v8 (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23690">#23690</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/bd32fea2cb171cf993c70b4dd12097d5166b3b28">bd32fea</a>)</li>
+    <li><strong>preview:</strong> serve wasm compressed (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24051">#24051</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/39d63b8479c6314caab9b78a05d3aaaf36a86b2c">39d63b8</a>)</li>
+    <li>register more references to safe modules (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23168">#23168</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274">e258ce1</a>)</li>
+    <li>register references in HTML to safe modules (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23169">#23169</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/ef30399e751740b8ad28f0a7523b3fb42c7cc539">ef30399</a>)</li>
+    <li>separate <code>safeModulePaths</code> per environment (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23973">#23973</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/7480c547947d0b1dc519815d8f6f670964b15026">7480c54</a>)</li>
+    <li>show running process for the same project (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23624">#23624</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/3e1a86e6c87a3c18356252c5d69bf9604cb85950">3e1a86e</a>)</li>
+    <li>stabilize <code>--configLoader</code> and deprecate
+    <code>--configLoader=runner</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23714">#23714</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e719122cf6758086c1c228c14ad016358337cf09">e719122</a>)</li>
+    <li>support bundled dev mode in ssr (<a
+    href="https://redirect.github.com/vitejs/vite/issues/21626">#21626</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/5ff255e5b9f1460dd844ccf7a82d6f59f8899033">5ff255e</a>)</li>
+    <li><strong>wasm:</strong> support source phase imports (<a
+    href="https://redirect.github.com/vitejs/vite/issues/22675">#22675</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/97bb00f8f55e18caa5621c1a23dd057f1ca836e8">97bb00f</a>)</li>
+    </ul>
+    <h3>Bug Fixes</h3>
+    <ul>
+    <li>close server on failed start (fix <a
+    href="https://redirect.github.com/vitejs/vite/issues/23965">#23965</a>)
+    (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24020">#24020</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c7326770e1121733435e0527af972f387d64d344">c732677</a>)</li>
+    <li><strong>css:</strong> dedupe CSS of inlined common chunks when
+    <code>cssCodeSplit: false</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24168">#24168</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c">1b34d86</a>)</li>
+    <li><strong>deps:</strong> update all non-major dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24190">#24190</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107">87d8a5a</a>)</li>
+    <li><strong>dev:</strong> register references to safe modules only for
+    <code>server.fs.strict: 'extended'</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24206">#24206</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa">a78fb8a</a>)</li>
+    <li><strong>html:</strong> keep entry script side effects when another
+    importer loads it first (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24135">#24135</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/ef295d54d56478437112acd7deeb9821d755b90f">ef295d5</a>)</li>
+    <li>keep plugin error messages as thrown (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24148">#24148</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7">24eb35a</a>)</li>
+    <li><strong>optimizer:</strong> detect in-place patch file edits in
+    lockfile hash (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24126">#24126</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/d7dfe9b7beedb756f56e509ed425e18af2aa065c">d7dfe9b</a>)</li>
+    <li><strong>optimizer:</strong> respect top-level tsconfig option when
+    scanning and bundling deps (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24119">#24119</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/760a953fd4b4d1dd58b2652d5962af50a7510d5c">760a953</a>)</li>
+    <li>preserve drive letter case in <code>safeRealpathSync</code> on
+    Windows (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24146">#24146</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/3567471998e3da315675086f44368e266c9c0e33">3567471</a>)</li>
+    <li><strong>server:</strong> allow closing uninitialized
+    <code>DevEnvironment</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24184">#24184</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29">826dcb8</a>)</li>
+    <li><strong>server:</strong> keep <code>this.addWatchFile</code> in
+    <code>load</code> hook on a module's first request (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23861">#23861</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/b516bc2f0a0b040a4c4a2fb636bf5bb61d9ad5a2">b516bc2</a>)</li>
+    <li><strong>build:</strong> keep <code>magicString</code> and
+    <code>ast</code> in transform hook meta (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24067">#24067</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c0d590d697bb21530f687ea094a36c943620232c">c0d590d</a>)</li>
+    <li><strong>bundled-dev:</strong> load lazy chunks under
+    <code>base</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23798">#23798</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/d5c79c7a7c7a3794491f67fbb344d08d7ff814ab">d5c79c7</a>)</li>
+    <li><strong>client:</strong> fallback to waiting on main thread for
+    server start when trusted types are enforced (<a
+    href="https://redirect.github.com/vitejs/vite/issues/21483">#21483</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/2dcd391edfa858d8acf99d5585ec98c024e41ba8">2dcd391</a>)</li>
+    <li><strong>css:</strong> match pure css chunk imports by relative path
+    (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24105">#24105</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/76f9618ef0d8df285229c96f0968b5689be11571">76f9618</a>)</li>
+    <li><strong>css:</strong> no-externalize by default even for SSR (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24075">#24075</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/f898888222297aa56d6fc281c585d4d4e4d51f58">f898888</a>)</li>
+    <li><strong>deps:</strong> update all non-major dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24103">#24103</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c11a671c2af3a0fa8db8345e684798a91fa105d7">c11a671</a>)</li>
+    <li><strong>deps:</strong> update rolldown-related dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24028">#24028</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/a1b813be91d48b0a978aaacab875b274770d7bf4">a1b813b</a>)</li>
+    <li><strong>deps:</strong> update rolldown-related dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24104">#24104</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/140416668690c1f21cdf85394376f4764b51b2de">1404166</a>)</li>
+    <li>escape import specifiers (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24074">#24074</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/9bf5965864a31f9a324ad676caae19e0dc3cbbb7">9bf5965</a>)</li>
+    <li>escape imported name in <code>transformCjsImport</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24080">#24080</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/0512d780a3d1046419666e814dd6d28b63bf3bff">0512d78</a>)</li>
+    </ul>
+    <h3>Performance Improvements</h3>
     <!-- raw HTML omitted -->
-    <h2>🚀 New features and improvements</h2>
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md">vite's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2><a
+    href="https://github.com/vitejs/vite/compare/v8.3.8...v8.4.0">8.4.0</a>
+    (2026-11-26)</h2>
+    <h3>Features</h3>
     <ul>
-    <li>Group module path heuristics in a single class
-    ModulePathJpmsArguments (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3541">#3541</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix out of memory errors with big JUnit 4 suites (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3511">#3511</a>)
+    <li>add plugin name to hook errors (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24107">#24107</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3515">#3515</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li><a
-    href="https://issues.apache.org/jira/browse/SUREFIRE-3459">[SUREFIRE-3459]</a>
-    - Allow opting out of StackWalker stack capture (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3493">#3493</a>)
-    <a
-    href="https://github.com/goutamadwant"><code>@​goutamadwant</code></a></li>
+    href="https://github.com/vitejs/vite/commit/40475e51e785e470b09a67b23d66487649b32226">40475e5</a>)</li>
+    <li>add plugin name to module hook errors (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24151">#24151</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312">e1e1ac8</a>)</li>
+    <li>add <code>environment.addSafeModule</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23974">#23974</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e0fe98a050db0fcfa04c24a09b7d8f72dbbf68e1">e0fe98a</a>)</li>
+    <li>add <code>server.fs.strict: 'extended'</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23972">#23972</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e4babd7262256a3c5c383109eb7f7d489760faf5">e4babd7</a>)</li>
+    <li><strong>build:</strong> include worker chunks in manifest (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23699">#23699</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/bc6e03c1d7eb5c2a7e202cd25d9ca1512cd06f6f">bc6e03c</a>)</li>
+    <li><strong>build:</strong> support retrying failed CSS preloads (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23710">#23710</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/2155e125cac5792785a485759ecc0e8af18f0438">2155e12</a>)</li>
+    <li><strong>cli:</strong> omit <code>-0</code> suffix from the first
+    profile file name (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23490">#23490</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c64ba40bc5951eebc266aea4609277e566db3c3c">c64ba40</a>)</li>
+    <li><strong>css:</strong> skip emitting empty CSS files (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24059">#24059</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c5be55f571e418992fd39f34267ec4929e79d014">c5be55f</a>)</li>
+    <li><strong>css:</strong> support subpath imports in CSS
+    <code>url()</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23869">#23869</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c110663facf21a8cee199d1c668908e919d6218e">c110663</a>)</li>
+    <li><strong>environment:</strong> expose build manifest on build
+    environment (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23292">#23292</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/4db98449a802abd67a6975fb4fdf260fa8f82979">4db9844</a>)</li>
+    <li>migrate to <code>dev.sourcemap.css</code> from
+    <code>css.devSourcemap</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23765">#23765</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/76cb51bba1a8988b00a5becae5829c3e7a49d9ab">76cb51b</a>)</li>
+    <li><strong>module-runner:</strong> align stacktrace with v8 (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23690">#23690</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/bd32fea2cb171cf993c70b4dd12097d5166b3b28">bd32fea</a>)</li>
+    <li><strong>preview:</strong> serve wasm compressed (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24051">#24051</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/39d63b8479c6314caab9b78a05d3aaaf36a86b2c">39d63b8</a>)</li>
+    <li>register more references to safe modules (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23168">#23168</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e258ce140eef64cf89ff38c410125abd8726f274">e258ce1</a>)</li>
+    <li>register references in HTML to safe modules (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23169">#23169</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/ef30399e751740b8ad28f0a7523b3fb42c7cc539">ef30399</a>)</li>
+    <li>separate <code>safeModulePaths</code> per environment (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23973">#23973</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/7480c547947d0b1dc519815d8f6f670964b15026">7480c54</a>)</li>
+    <li>show running process for the same project (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23624">#23624</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/3e1a86e6c87a3c18356252c5d69bf9604cb85950">3e1a86e</a>)</li>
+    <li>stabilize <code>--configLoader</code> and deprecate
+    <code>--configLoader=runner</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23714">#23714</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/e719122cf6758086c1c228c14ad016358337cf09">e719122</a>)</li>
+    <li>support bundled dev mode in ssr (<a
+    href="https://redirect.github.com/vitejs/vite/issues/21626">#21626</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/5ff255e5b9f1460dd844ccf7a82d6f59f8899033">5ff255e</a>)</li>
+    <li><strong>wasm:</strong> support source phase imports (<a
+    href="https://redirect.github.com/vitejs/vite/issues/22675">#22675</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/97bb00f8f55e18caa5621c1a23dd057f1ca836e8">97bb00f</a>)</li>
     </ul>
-    <h2>🐛 Bug Fixes</h2>
+    <h3>Bug Fixes</h3>
     <ul>
-    <li>Fix IllegalAccessError when the main module requires JUnit (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3532">#3532</a>)
+    <li>close server on failed start (fix <a
+    href="https://redirect.github.com/vitejs/vite/issues/23965">#23965</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3538">#3538</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix groups and excludedGroups being ignored when TestNG is on the
-    classpath (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3534">#3534</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Don't let runOrder replace JUnit orderers set elsewhere (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3529">#3529</a>)
+    href="https://redirect.github.com/vitejs/vite/issues/24020">#24020</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3530">#3530</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix groups and excludedGroups for Spock and Jupiter tests when JUnit
-    4 is on the classpath (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3468">#3468</a>)
+    href="https://github.com/vitejs/vite/commit/c7326770e1121733435e0527af972f387d64d344">c732677</a>)</li>
+    <li><strong>css:</strong> dedupe CSS of inlined common chunks when
+    <code>cssCodeSplit: false</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24168">#24168</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3503">#3503</a>)
+    href="https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c">1b34d86</a>)</li>
+    <li><strong>deps:</strong> update all non-major dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24190">#24190</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3517">#3517</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Issue <a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3462">#3462</a>
-    TestNG extension onStart/onFinish called too many times (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3470">#3470</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix forked JVM hanging forever when the exit timeout fires (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3500">#3500</a>),
-    Possible NPE if a thread ends while building the thread dump (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3506">#3506</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Stop rewriting the class report for every nested suite (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3511">#3511</a>)
+    href="https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107">87d8a5a</a>)</li>
+    <li><strong>dev:</strong> register references to safe modules only for
+    <code>server.fs.strict: 'extended'</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24206">#24206</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3514">#3514</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix IllegalAccessError in the forked JVM on Java 8 and 11 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3511">#3511</a>)
+    href="https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa">a78fb8a</a>)</li>
+    <li><strong>html:</strong> keep entry script side effects when another
+    importer loads it first (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24135">#24135</a>)
     (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3513">#3513</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li><a
-    href="https://issues.apache.org/jira/browse/SUREFIRE-3460">[SUREFIRE-3460]</a>
-    - Don't NPE when StackWalkerStrategy inits with a null TCCL (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3464">#3464</a>)
-    <a
-    href="https://github.com/kalayciburak"><code>@​kalayciburak</code></a></li>
-    <li><a
-    href="https://issues.apache.org/jira/browse/SUREFIRE-3465">[SUREFIRE-3465]</a>
-    - Match includes/excludes the way the scanner does (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3466">#3466</a>)
-    <a href="https://github.com/orion0616"><code>@​orion0616</code></a></li>
-    <li>[Issue-3456] Apply systemPropertyVariables before the fork
-    initializes networking (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3467">#3467</a>)
-    <a
-    href="https://github.com/joseluisll"><code>@​joseluisll</code></a></li>
-    <li>Fix inverted filter predicate in ForkStarter#readTestClassNames (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3453">#3453</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
+    href="https://github.com/vitejs/vite/commit/ef295d54d56478437112acd7deeb9821d755b90f">ef295d5</a>)</li>
+    <li>keep plugin error messages as thrown (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24148">#24148</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7">24eb35a</a>)</li>
+    <li><strong>optimizer:</strong> detect in-place patch file edits in
+    lockfile hash (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24126">#24126</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/d7dfe9b7beedb756f56e509ed425e18af2aa065c">d7dfe9b</a>)</li>
+    <li><strong>optimizer:</strong> respect top-level tsconfig option when
+    scanning and bundling deps (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24119">#24119</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/760a953fd4b4d1dd58b2652d5962af50a7510d5c">760a953</a>)</li>
+    <li>preserve drive letter case in <code>safeRealpathSync</code> on
+    Windows (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24146">#24146</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/3567471998e3da315675086f44368e266c9c0e33">3567471</a>)</li>
+    <li><strong>server:</strong> allow closing uninitialized
+    <code>DevEnvironment</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24184">#24184</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29">826dcb8</a>)</li>
+    <li><strong>server:</strong> keep <code>this.addWatchFile</code> in
+    <code>load</code> hook on a module's first request (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23861">#23861</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/b516bc2f0a0b040a4c4a2fb636bf5bb61d9ad5a2">b516bc2</a>)</li>
+    <li><strong>build:</strong> keep <code>magicString</code> and
+    <code>ast</code> in transform hook meta (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24067">#24067</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c0d590d697bb21530f687ea094a36c943620232c">c0d590d</a>)</li>
+    <li><strong>bundled-dev:</strong> load lazy chunks under
+    <code>base</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/23798">#23798</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/d5c79c7a7c7a3794491f67fbb344d08d7ff814ab">d5c79c7</a>)</li>
+    <li><strong>client:</strong> fallback to waiting on main thread for
+    server start when trusted types are enforced (<a
+    href="https://redirect.github.com/vitejs/vite/issues/21483">#21483</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/2dcd391edfa858d8acf99d5585ec98c024e41ba8">2dcd391</a>)</li>
+    <li><strong>css:</strong> match pure css chunk imports by relative path
+    (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24105">#24105</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/76f9618ef0d8df285229c96f0968b5689be11571">76f9618</a>)</li>
+    <li><strong>css:</strong> no-externalize by default even for SSR (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24075">#24075</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/f898888222297aa56d6fc281c585d4d4e4d51f58">f898888</a>)</li>
+    <li><strong>deps:</strong> update all non-major dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24103">#24103</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/c11a671c2af3a0fa8db8345e684798a91fa105d7">c11a671</a>)</li>
+    <li><strong>deps:</strong> update rolldown-related dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24028">#24028</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/a1b813be91d48b0a978aaacab875b274770d7bf4">a1b813b</a>)</li>
+    <li><strong>deps:</strong> update rolldown-related dependencies (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24104">#24104</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/140416668690c1f21cdf85394376f4764b51b2de">1404166</a>)</li>
+    <li>escape import specifiers (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24074">#24074</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/9bf5965864a31f9a324ad676caae19e0dc3cbbb7">9bf5965</a>)</li>
+    <li>escape imported name in <code>transformCjsImport</code> (<a
+    href="https://redirect.github.com/vitejs/vite/issues/24080">#24080</a>)
+    (<a
+    href="https://github.com/vitejs/vite/commit/0512d780a3d1046419666e814dd6d28b63bf3bff">0512d78</a>)</li>
     </ul>
-    <h2>📝 Documentation updates</h2>
-    <ul>
-    <li>Clean up deprecated parameters and fix TestNG parallel modes (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3452">#3452</a>)
-    (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3519">#3519</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Merge the two timeout extension pages into one. The guide and the
-    example page covered the same things twice. (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3520">#3520</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Drop the Source Xref menu items (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3479">#3479</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    </ul>
-    <h2>👻 Maintenance</h2>
-    <ul>
-    <li>Use push for PR Automation (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3536">#3536</a>)
-    <a
-    href="https://github.com/slawekjaranowski"><code>@​slawekjaranowski</code></a></li>
-    <li>Use workflow_run for PR check (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3531">#3531</a>)
-    <a
-    href="https://github.com/slawekjaranowski"><code>@​slawekjaranowski</code></a></li>
-    <li>Add project metadata for ATR (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3522">#3522</a>)
-    <a
-    href="https://github.com/slawekjaranowski"><code>@​slawekjaranowski</code></a></li>
-    <li>Add PR check workflow (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3507">#3507</a>)
-    <a
-    href="https://github.com/slawekjaranowski"><code>@​slawekjaranowski</code></a></li>
-    <li>Fix ForkCountIT failing on Windows with Maven 3.10.0 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3509">#3509</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>Fix ITs for Maven 3.10.0 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3508">#3508</a>)
-    <a
-    href="https://github.com/slawekjaranowski"><code>@​slawekjaranowski</code></a></li>
-    <li>Migrate surefire-its fixture from maven-verifier to maven-executor
-    (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3484">#3484</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    <li>Port the IT scripts from BeanShell to Groovy (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3480">#3480</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    <li>Drop the Source Xref menu items (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3479">#3479</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    <li>Implement getOutputPath() and deprecate getOutputName() (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3469">#3469</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    </ul>
-    <h2>🔧 Build</h2>
-    <ul>
-    <li>Drop the Maven 3.9.0 CI job (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3525">#3525</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    <li>Fix ForkCountIT failing on Windows with Maven 3.10.0 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3509">#3509</a>)
-    <a href="https://github.com/olamy"><code>@​olamy</code></a></li>
-    <li>fix test due to uneven Maven API migration, Maven 4 build (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3502">#3502</a>)
-    <a href="https://github.com/sebtiem"><code>@​sebtiem</code></a></li>
-    <li>Keep Dependabot off JUnit 6 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3497">#3497</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    <li>Verify the plugin on Maven 3.9.0 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3478">#3478</a>)
-    <a
-    href="https://github.com/slachiewicz"><code>@​slachiewicz</code></a></li>
-    </ul>
+    <h3>Performance Improvements</h3>
     <!-- raw HTML omitted -->
     </blockquote>
     <p>... (truncated)</p>
@@ -186,57 +626,53 @@ Date:   Tue Dec 1 20:04:48 2026 +0100
     <summary>Commits</summary>
     <ul>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/5bf0dcf034365f13dc7fdc7a2776e936e636bc52"><code>5bf0dcf</code></a>
-    [maven-release-plugin] prepare release surefire-3.6.1</li>
+    href="https://github.com/vitejs/vite/commit/841132ea38d02036bf436375357779af51a68ce5"><code>841132e</code></a>
+    release: v8.4.0 (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24221">#24221</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/7f73580532a727e1bde77e102aa227bc3e278d1a"><code>7f73580</code></a>
-    Bump doxiaVersion from 2.1.0 to 2.2.0 (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3542">#3542</a>)</li>
+    href="https://github.com/vitejs/vite/commit/86bf3067e8fcaea2ad6226bb77adc72fbb2ab95a"><code>86bf306</code></a>
+    release: v8.4.0-beta.2 (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24208">#24208</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/ab7ce2fdf38aa53d63e8d0fbaab65e8facab54fe"><code>ab7ce2f</code></a>
-    Bump org.testng:testng (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3539">#3539</a>)</li>
+    href="https://github.com/vitejs/vite/commit/1b34d86d957e80532cb7d43897a1692df2bfc42c"><code>1b34d86</code></a>
+    fix(css): dedupe CSS of inlined common chunks when <code>cssCodeSplit:
+    false</code> (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24">#24</a>...</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/ff3b768b8b92b005b784ccb451ddf44f43c0d932"><code>ff3b768</code></a>
-    Group module path heuristics in ModulePathJpmsArguments (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3541">#3541</a>)</li>
+    href="https://github.com/vitejs/vite/commit/a78fb8a28db01e83611120012bd5d1189bab68aa"><code>a78fb8a</code></a>
+    fix(dev): register references to safe modules only for
+    `server.fs.strict: 'ex...</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/a343e4dcb51db7fa68cb09a2572dd8c25f4e5304"><code>a343e4d</code></a>
-    Fix IllegalAccessError when the main module requires JUnit (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3532">#3532</a>)
-    (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3538">#3538</a>)</li>
+    href="https://github.com/vitejs/vite/commit/87d8a5a96f048ae3bbcd2d19e0449d176e636107"><code>87d8a5a</code></a>
+    fix(deps): update all non-major dependencies (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24190">#24190</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/907a2e21646744b5f4707e4b0b4a05b4358e9c83"><code>907a2e2</code></a>
-    Fix groups and excludedGroups being ignored when TestNG is on the
-    classpath (...</li>
+    href="https://github.com/vitejs/vite/commit/e1e1ac831a5f8e5259287796858a854eb2326312"><code>e1e1ac8</code></a>
+    feat: add plugin name to module hook errors (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24151">#24151</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/cc69b3c4cda47b35815b30a4bc3ff92988492f4a"><code>cc69b3c</code></a>
-    Use push for PR Automation</li>
+    href="https://github.com/vitejs/vite/commit/24eb35ad15694f1145b405c20a36a265f37a34f7"><code>24eb35a</code></a>
+    fix: keep plugin error messages as thrown (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24148">#24148</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/b11901901c43d65c7f3888f7c311c39803c6cdfd"><code>b119019</code></a>
-    Install the JUnit Platform provider for the ITs (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3535">#3535</a>)</li>
+    href="https://github.com/vitejs/vite/commit/826dcb822394b7e8151f745e61f6748865f96c29"><code>826dcb8</code></a>
+    fix(server): allow closing uninitialized <code>DevEnvironment</code> (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24184">#24184</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/2cdec2eec3f7e10832e99905fe08ac01a1ff99c1"><code>2cdec2e</code></a>
-    Don't let runOrder replace JUnit orderers set elsewhere (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3529">#3529</a>)
-    (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3530">#3530</a>)</li>
+    href="https://github.com/vitejs/vite/commit/3eabee5c97e0ea802ebbaed71276d23f73e5b158"><code>3eabee5</code></a>
+    chore(css): fix typo in <code>preliminaryNameToChunkMap</code> (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24195">#24195</a>)</li>
     <li><a
-    href="https://github.com/apache/maven-surefire/commit/1e4f6b98e4076e120455e37b1049688354f49a11"><code>1e4f6b9</code></a>
-    Use workflow_run for PR check (<a
-    href="https://redirect.github.com/apache/maven-surefire/issues/3531">#3531</a>)</li>
+    href="https://github.com/vitejs/vite/commit/0a1996890a4f84da995e3d37113a8df5c8e9900b"><code>0a19968</code></a>
+    docs: replace stale esbuild references in option JSDoc (<a
+    href="https://github.com/vitejs/vite/tree/HEAD/packages/vite/issues/24196">#24196</a>)</li>
     <li>Additional commits viewable in <a
-    href="https://github.com/apache/maven-surefire/compare/surefire-3.6.0...surefire-3.6.1">compare
+    href="https://github.com/vitejs/vite/commits/v8.4.0/packages/vite">compare
     view</a></li>
     </ul>
     </details>
     <br />
     
-    
-    [![Dependabot compatibility
-    score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=org.apache.maven.plugins:maven-surefire-report-plugin&package-manager=maven&previous-version=3.6.0&new-version=3.6.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
     
     Dependabot will resolve any conflicts with this PR as long as you don't
     alter it yourself. You can also trigger a rebase manually by commenting
@@ -257,15 +693,22 @@ Date:   Tue Dec 1 20:04:48 2026 +0100
     that have been made to it
     - `@dependabot show <dependency name> ignore conditions` will show all
     of the ignore conditions of the specified dependency
-    - `@dependabot ignore this major version` will close this PR and stop
-    Dependabot creating any more for this major version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this minor version` will close this PR and stop
-    Dependabot creating any more for this minor version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this dependency` will close this PR and stop
-    Dependabot creating any more for this dependency (unless you reopen the
-    PR or upgrade to it yourself)
+    - `@dependabot ignore <dependency name> major version` will close this
+    group update PR and stop Dependabot creating any more for the specific
+    dependency's major version (unless you unignore this specific
+    dependency's major version or upgrade to it yourself)
+    - `@dependabot ignore <dependency name> minor version` will close this
+    group update PR and stop Dependabot creating any more for the specific
+    dependency's minor version (unless you unignore this specific
+    dependency's minor version or upgrade to it yourself)
+    - `@dependabot ignore <dependency name>` will close this group update PR
+    and stop Dependabot creating any more for the specific dependency
+    (unless you unignore this specific dependency or upgrade to it yourself)
+    - `@dependabot unignore <dependency name>` will remove all of the ignore
+    conditions of the specified dependency
+    - `@dependabot unignore <dependency name> <ignore condition>` will
+    remove the ignore condition of the specified dependency and ignore
+    conditions
     
     
     </details>
