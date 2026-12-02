@@ -1,60 +1,43 @@
-commit da3a3eea49f8b7aa5c2b472171d93a5e53e7bb39
-Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Wed Dec 2 17:28:58 2026 +0100
+commit d3fe731c9480ee81f72cc0e3d9a6150ce066fe57
+Author: Lars Kiesow <lkiesow@uos.de>
+Date:   Wed Dec 2 17:41:56 2026 +0100
 
-    Derive REST service paths from the @Path annotation (#8288)
+    Bump library/postgres from 18 to 19 in /docs/scripts/devel-dependency-containers (#8451)
     
-    The path of each REST endpoint was defined twice: by the class-level
-    JAX-RS @Path annotation, which determines where the endpoint is actually
-    served, and by the opencast.service.path component property, which was
-    used for the service registry, the REST documentation, the endpoint list
-    and URLs the endpoints build for themselves. Both values were identical
-    for all endpoints, but nothing ensured they stayed that way.
+    Bumps library/postgres from 18 to 19.
     
-    The property has been deprecated since the switch to the JAX-RS
-    whiteboard, when finding endpoints moved to osgi.jaxrs.resource=true.
-    Remove it and derive the path from @Path instead, using the new
-    RestUtil.getServicePath(Class). The deprecated constant
-    RestConstants.SERVICE_PATH_PROPERTY is removed.
     
-    Along the way:
+    [![Dependabot compatibility
+    score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=library/postgres&package-manager=docker_compose&previous-version=18&new-version=19)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
     
-    - RestConstants.SERVICES_FILTER now matches JAX-RS resources, so the
-    REST documentation and the endpoint list find endpoints the same way the
-    REST publisher and the service registry tracker do. Those two now use
-    the shared filter instead of their own copies.
-    - RestUtil.getEndpointUrl() takes the endpoint class instead of a
-    property key.
-    - The service registry tracker no longer registers services it cannot
-    get, which it would never have unregistered again.
-    - The REST documentation servlet releases the services it looks up.
-    - Remove the unused RuntimeInfo.SERVICE_FILTER, the never filled servlet
-    registration map in RestPublisher, and commented-out code.
+    Dependabot will resolve any conflicts with this PR as long as you don't
+    alter it yourself. You can also trigger a rebase manually by commenting
+    `@dependabot rebase`.
     
-    Custom endpoints that still set opencast.service.path keep working.
-    Their path is taken from @Path, and the property is ignored.
+    [//]: # (dependabot-automerge-start)
+    [//]: # (dependabot-automerge-end)
     
-    ### AI Usage
+    ---
     
-    Used Claude Opus 5.5
+    <details>
+    <summary>Dependabot commands and options</summary>
+    <br />
     
-    ### Your pull request should…
+    You can trigger Dependabot actions by commenting on this PR:
+    - `@dependabot rebase` will rebase this PR
+    - `@dependabot recreate` will recreate this PR, overwriting any edits
+    that have been made to it
+    - `@dependabot show <dependency name> ignore conditions` will show all
+    of the ignore conditions of the specified dependency
+    - `@dependabot ignore this major version` will close this PR and stop
+    Dependabot creating any more for this major version (unless you reopen
+    the PR or upgrade to it yourself)
+    - `@dependabot ignore this minor version` will close this PR and stop
+    Dependabot creating any more for this minor version (unless you reopen
+    the PR or upgrade to it yourself)
+    - `@dependabot ignore this dependency` will close this PR and stop
+    Dependabot creating any more for this dependency (unless you reopen the
+    PR or upgrade to it yourself)
     
-    * [x] have a concise title
-    * [x] [close an accompanying
-    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
-    if one exists
-    * [x] [be against the correct
-    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [x] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
-    * [x] have a clean commit history
-    * [x] does not incorrectly update the submodules
-    * [x] [have proper commit messages (title and body) for all
-    commits](https://medium.com/@steveamaza/e028865e5791)
-    * [x] explain why it needs to be merged into the legacy branch, if it is
-    targeting the legacy branch
-    * [x] include a [release
-    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
-    if a feature, or supports a feature (ie, backend part of a frontend
-    feature)
+    
+    </details>
