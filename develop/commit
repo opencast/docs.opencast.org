@@ -1,28 +1,38 @@
-commit a0ef7e40b28ef03916536eeb38844f69e41cdfb3
+commit da3a3eea49f8b7aa5c2b472171d93a5e53e7bb39
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Wed Dec 2 16:56:14 2026 +0100
+Date:   Wed Dec 2 17:28:58 2026 +0100
 
-    Remove deprecated media package element builder plugins (#8287)
+    Derive REST service paths from the @Path annotation (#8288)
     
-    MediaPackageElementBuilderImpl delegated every request to a hard-coded
-    list of four builder plugins, which it instantiated by reflection on
-    each call. The plugin interface has been deprecated since 2015, when
-    parsing media package elements from XML moved to JAXB. It was never a
-    real extension point, since no plugins could be registered.
+    The path of each REST endpoint was defined twice: by the class-level
+    JAX-RS @Path annotation, which determines where the endpoint is actually
+    served, and by the opencast.service.path component property, which was
+    used for the service registry, the REST documentation, the endpoint list
+    and URLs the endpoints build for themselves. Both values were identical
+    for all endpoints, but nothing ensured they stayed that way.
     
-    Replace the plugins with a direct switch on the element type and remove
-    the elementbuilder package. The public MediaPackageElementBuilder API
-    used throughout Opencast stays the same, with these exceptions:
+    The property has been deprecated since the switch to the JAX-RS
+    whiteboard, when finding endpoints moved to osgi.jaxrs.resource=true.
+    Remove it and derive the path from @Path instead, using the new
+    RestUtil.getServicePath(Class). The deprecated constant
+    RestConstants.SERVICE_PATH_PROPERTY is removed.
     
-    - elementFromManifest() is removed. It was only used in tests and
-    duplicated the JAXB mapping. Use MediaPackageElementParser instead.
-    - Publications are no longer supported by the builder. Creating one
-    always failed, since PublicationImpl does not allow setting a flavor.
-    Use PublicationImpl.publication() instead.
+    Along the way:
     
-    The static fromManifest() methods of the stream implementations were
-    only used by the track plugin and are removed as well. The element
-    builder factory no longer uses reflection to create the builder.
+    - RestConstants.SERVICES_FILTER now matches JAX-RS resources, so the
+    REST documentation and the endpoint list find endpoints the same way the
+    REST publisher and the service registry tracker do. Those two now use
+    the shared filter instead of their own copies.
+    - RestUtil.getEndpointUrl() takes the endpoint class instead of a
+    property key.
+    - The service registry tracker no longer registers services it cannot
+    get, which it would never have unregistered again.
+    - The REST documentation servlet releases the services it looks up.
+    - Remove the unused RuntimeInfo.SERVICE_FILTER, the never filled servlet
+    registration map in RestPublisher, and commented-out code.
+    
+    Custom endpoints that still set opencast.service.path keep working.
+    Their path is taken from @Path, and the property is ignored.
     
     ### AI Usage
     
@@ -37,7 +47,7 @@ Date:   Wed Dec 2 16:56:14 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [x] pass automated tests
+    * [ ] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
