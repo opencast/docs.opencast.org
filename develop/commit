@@ -1,27 +1,28 @@
-commit 6df40b4bae69d797eeb5645277b9059d54a9cc76
+commit a0ef7e40b28ef03916536eeb38844f69e41cdfb3
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Wed Dec 2 16:23:36 2026 +0100
+Date:   Wed Dec 2 16:56:14 2026 +0100
 
-    Move text filtering into the text analyzer service (#8353)
+    Remove deprecated media package element builder plugins (#8287)
     
-    The dictionary service was a separate service only used by the text
-    analyzer, with a single real implementation applying a regular
-    expression. Its components registered a ReadinessIndicator from within
-    their activate method, which could cause a circular service reference on
-    startup (#8348).
+    MediaPackageElementBuilderImpl delegated every request to a hard-coded
+    list of four builder plugins, which it instantiated by reflection on
+    each call. The plugin interface has been deprecated since 2015, when
+    parsing media package elements from XML moved to JAXB. It was never a
+    real extension point, since no plugins could be registered.
     
-    This patch removes the dictionary-api, dictionary-none and
-    dictionary-regexp modules and lets the text analyzer service filter
-    extracted texts itself. Filtering is configured in the text analyzer
-    configuration using `filter.pattern` (default `\w+`, as before) and can
-    be disabled using `filter.enabled=false`, replacing dictionary-none.
-    Invalid patterns are now rejected instead of being silently ignored.
+    Replace the plugins with a direct switch on the element type and remove
+    the elementbuilder package. The public MediaPackageElementBuilder API
+    used throughout Opencast stays the same, with these exceptions:
     
-    ### How to test this patch
+    - elementFromManifest() is removed. It was only used in tests and
+    duplicated the JAXB mapping. Use MediaPackageElementParser instead.
+    - Publications are no longer supported by the builder. Creating one
+    always failed, since PublicationImpl does not allow setting a flavor.
+    Use PublicationImpl.publication() instead.
     
-    Run a workflow with text extraction. Play around with the regular
-    expressions if you like.
-    Or just run the unit tests :D
+    The static fromManifest() methods of the stream implementations were
+    only used by the track plugin and are removed as well. The element
+    builder factory no longer uses reflection to create the builder.
     
     ### AI Usage
     
@@ -36,7 +37,7 @@ Date:   Wed Dec 2 16:23:36 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
+    * [x] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
