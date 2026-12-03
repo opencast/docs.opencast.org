@@ -97,8 +97,22 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     <h1 id="opencast-20-release-notes">Opencast 20: Release Notes</h1>
 <h2 id="opencast-208">Opencast 20.8</h2>
-<p>This version fixes the login redirect for anonymous users opening protected <code>index.html</code> pages, e.g. of the editor or
-Studio. Instead of being sent to the login page, they got an HTTP 403 error
+<p>In addition to some bug fixes, this version contains fixes for a number of security issues, one of which is
+rated as critical. The fixes are listed in order of severity rating:</p>
+<ul>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-r564-vg65-44h9">GHSA-r564-vg65-44h9</a>] -
+  Tenant administrator can escalate to global administrator</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-363f-fqxp-8h5g">GHSA-363f-fqxp-8h5g</a>] -
+  Arbitrary process execution on the media worker via the VideoGrid REST endpoint</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-qcxr-w4w3-6xgr">GHSA-qcxr-w4w3-6xgr</a>] -
+  Anonymous disclosure of series metadata and access control lists due to a defunct permission check</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-4w8f-xx35-m736">GHSA-4w8f-xx35-m736</a>] -
+  Privilege escalation to ROLE_SUDO via missing system-role check</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-pr67-6vm7-2xx9">GHSA-pr67-6vm7-2xx9</a>] -
+  Missing ownership check lets authenticated users attach their jobs to other users' job trees</li>
+</ul>
+<p>This version also fixes the login redirect for anonymous users opening protected <code>index.html</code> pages, e.g. of the editor
+or Studio. Instead of being sent to the login page, they got an HTTP 403 error
 (<a href="https://github.com/opencast/opencast/issues/8368">#8368</a>).
 If you maintain your own security configuration in <code>etc/security/</code>, change the entry <code>**/index.html</code> in the list
 <code>redirectingPathPatterns</code> to <code>/**/index.html</code>.</p>
