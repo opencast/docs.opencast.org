@@ -1,71 +1,17 @@
-commit 0b60200292cf82dd726b8e5c10c1d1390fc34956
+commit 5637bbfddd5a93ae7a3a06bc8f01806e164533c7
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Wed Dec 2 12:49:00 2026 +0100
+Date:   Thu Dec 3 11:11:41 2026 +0100
 
-    Add regex support for match value in ConfigureByDublinCoreTermWOH (#7840)
+    Update the @asicupv/opencast-engage-paella-player dependency (r/21.x) (#8315)
     
-    This pull request adds regular expression (regex) support for the
-    `match-value` configuration of the `ConfigureByDublinCoreTermWOH`
-    workflow operation.
-    
-    With this enhancement, `match-value` can now accept a regular
-    expression, for example:
-    
-    ```text
-    ^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$
-    ```
-    
-    This makes it possible to match values in both Series and Episode Dublin
-    Core metadata, including fields that support multiple values, such as
-    `creator`.
-    
-    ### Usage example
-    
-    ```yaml
-    ...
-    operations:
-      - id: configure-by-dcterm
-        description: Determine whether the series has any creator email addresses
-        configurations:
-          - dccatalog: series
-          - dcterm: creator
-          - match-value: "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$"
-          - hasEmails: true
-          - check-regex: true
-    ```
-    
-    ### [UPDATE]
-    
-    The `check-regex` optional value has been added. The same mechanism has
-    also been implemented for the `tag-by-dcterm` workflow operation, along
-    with the corresponding documentation, based on the subsequent change
-    requests.
-    
-    ### How to test this patch
-    
-    1. Modify one of the upload workflows (for example, `fast`) and add the
-    workflow operation shown above.
-    2. Create or edit a series and add one or more email addresses to the
-    `creator` field.
-    3. Upload an episode using the modified workflow.
-    4. Verify that the `hasEmails` workflow variable is set to `true` when
-    at least one `creator` value matches the configured regular expression.
-    
-    The `hasEmails` workflow variable can then be used by subsequent
-    workflow operations, for example, to conditionally send email
-    notifications to the series creators.
-    
-    
-    ### AI Usage
-    - Pull Request description refinement.
+    Update the @asicupv/opencast-engage-paella-player dependency to version
+    8.0.7 in opencast 21.x
     
     ### Your pull request should…
     
-    * [ ] have a concise title
-    * [ ] [close an accompanying
-    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
-    if one exists
-    * [ ] [be against the correct
+    * [x] have a concise title
+    * [x] Fix #8154
+    * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [ ] include migration scripts and documentation, if appropriate
     * [ ] pass automated tests
