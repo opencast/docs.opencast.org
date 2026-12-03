@@ -1,27 +1,18 @@
-commit 5637bbfddd5a93ae7a3a06bc8f01806e164533c7
-Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Thu Dec 3 11:11:41 2026 +0100
+commit 5716c6223cd66126e50a3a1eb6337a577c7ed274
+Author: Martin Wygas <wygas@elan-ev.de>
+Date:   Thu Dec 3 12:33:10 2026 +0100
 
-    Update the @asicupv/opencast-engage-paella-player dependency (r/21.x) (#8315)
+    Merge branch 'r/20.x' into r/21.x
     
-    Update the @asicupv/opencast-engage-paella-player dependency to version
-    8.0.7 in opencast 21.x
+    Conflicts:
+    - docs/guides/admin/docs/releasenotes.md: kept the r/21.x version.
+    - modules/engage-paella-player-8/package.json and package-lock.json:
+      kept the r/21.x version, which has its own dependency update (#8315).
+    - UserDirectoryUtils.java: took the check of all system roles from
+      r/20.x, using SecurityUtil and Strings.CS as on r/21.x.
+    - JpaGroupRoleProviderTest.java: kept the tests of both branches and
+      replaced Collections.set, which does not exist on r/21.x, by Set.of.
     
-    ### Your pull request should…
-    
-    * [x] have a concise title
-    * [x] Fix #8154
-    * [x] [be against the correct
-    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [ ] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
-    * [ ] have a clean commit history
-    * [ ] does not incorrectly update the submodules
-    * [ ] [have proper commit messages (title and body) for all
-    commits](https://medium.com/@steveamaza/e028865e5791)
-    * [ ] explain why it needs to be merged into the legacy branch, if it is
-    targeting the legacy branch
-    * [ ] include a [release
-    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
-    if a feature, or supports a feature (ie, backend part of a frontend
-    feature)
+    Additionally removed commons-lang3 from the dependencies of
+    videogrid-service-impl. The VideoGrid fix from r/20.x removed its last
+    use, and r/21.x fails the build on unused declared dependencies.
