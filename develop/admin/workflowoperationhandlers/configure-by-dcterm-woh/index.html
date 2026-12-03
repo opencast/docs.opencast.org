@@ -37,6 +37,7 @@
               {title: "Description", url: "#description" },
               {title: "Parameter Table", url: "#parameter-table" },
               {title: "Operation Example", url: "#operation-example" },
+              {title: "Operation Example with regular expression", url: "#operation-example-with-regular-expression" },
           ]},
         ];
 
@@ -134,7 +135,7 @@ metadata contained within the Dublin Core catalogs.</p>
 <tr>
 <td>default-value</td>
 <td>"Anon"</td>
-<td>the implied value if the dubincore term is not present in the catalog</td>
+<td>the implied value if the dubincore term is not present or has no value in the catalog</td>
 <td>EMPTY</td>
 </tr>
 <tr>
@@ -143,20 +144,31 @@ metadata contained within the Dublin Core catalogs.</p>
 <td>a configuration property and the value it will be given if a match is found</td>
 <td>EMPTY</td>
 </tr>
+<tr>
+<td>check-regex</td>
+<td>true / false</td>
+<td>enables regex matching for the dcterm value against match-value when set to true.</td>
+<td>FALSE</td>
+</tr>
+<tr>
+<td>### dccatalog</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
 </tbody>
 </table>
-<h3 id="dccatalog">dccatalog</h3>
 <p>The flavor subtype of Dublin Core catalog in which to look for the <code>dcterm</code>. This will usually be <code>episode</code> or <code>series</code>.</p>
 <h3 id="dccatalog-type">dccatalog-type</h3>
 <p>The flavor type of Dublin Core catalog in which to look for the <code>dcterm</code>. This will usually be <code>dublincore</code>.
 Will default to 'dublincore'.</p>
 <h3 id="dcterm">dcterm</h3>
 <p>The expanded name is a pair consisting of a namespace name and a local name.
-The local name is the name of the Dublin Core term to look for in the <code>dccatalog</code> and the namespace name is the name of 
+The local name is the name of the Dublin Core term to look for in the <code>dccatalog</code> and the namespace name is the name of
 the namespace it belongs to.
 The Dublin Core term could be one of the terms set by Opencast or an additional term adding to the catalog.</p>
 <h3 id="match-value">match-value</h3>
-<p>The value of the <code>dcterm</code> which to match against. The comparison is case sensitive.</p>
+<p>The target string or regex pattern to match against <code>dcterm</code> values. The comparison is case-sensitive. If <code>check-regex</code> is <code>true</code>, this value is treated as a regular expression pattern to match the <code>dcterm</code> value, and comparison stops on the first match.</p>
 <h3 id="default-value">default-value</h3>
 <p>If <code>default-value</code> is used when the <code>dcterm</code> is not found in the catalog. If not specified the operation will treat the
 match as false and not configure anything. If <code>default-value</code> is specified the operation will compare the <code>match-value</code>
@@ -170,6 +182,8 @@ the Dublin Core term matches the specified value.</p>
 configuration properties can be used to modify the execution of subsequent operations. Also since an undefined property
 will be evaluated as <code>false</code> in practice the only useful value which can set is <code>true</code>.  However operation <code>if</code>
 conditions can be negated though so it is possible to skip subsequent operations on matched <code>dcterm</code>  value.</p>
+<h3 id="check-regex">check-regex</h3>
+<p>Controls whether <code>match-value</code> is evaluated as a regular expression pattern against the <code>dcterm</code> value. When set to <code>true</code>, the process uses regex matching and stops at the first match.</p>
 <h2 id="operation-example">Operation Example</h2>
 <pre><code class="language-yaml">  - id: configure-by-dcterm
     description: Configure publication channel by dcterm
@@ -189,6 +203,24 @@ conditions can be negated though so it is possible to skip subsequent operations
     if: NOT ${publishPrivate}
     description: Publish to global audience
    ...
+
+</code></pre>
+<h2 id="operation-example-with-regular-expression">Operation Example with regular expression</h2>
+<pre><code class="language-yaml">  - id: configure-by-dcterm
+    description: Configure publication channel by dcterm
+    configurations:
+      - dccatalog: series
+      - dcterm: creator
+      - match-value: &quot;^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$&quot;
+      - check-regex: true
+      - hasEmails: true
+
+...
+
+  - id: send-emails
+    if: ${hasEmails}
+    description: Send Emails to Series Organizers
+    ...
 
 </code></pre>
 
