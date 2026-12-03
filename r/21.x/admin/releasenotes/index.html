@@ -34,6 +34,7 @@
         
         var pageToc = [
           {title: "Opencast 21: Release Notes", url: "#_top", children: [
+              {title: "Opencast 21.1", url: "#opencast-211" },
               {title: "Opencast 21.0", url: "#opencast-210" },
               {title: "Release Schedule", url: "#release-schedule" },
               {title: "Release Managers", url: "#release-managers" },
@@ -88,6 +89,49 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="opencast-21-release-notes">Opencast 21: Release Notes</h1>
+<h2 id="opencast-211">Opencast 21.1</h2>
+<p>In addition to some bug fixes, this version contains fixes for a number of security issues, two of which are
+rated as critical. The fixes are listed in order of severity rating:</p>
+<ul>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-5hww-55f3-3fxf">GHSA-5hww-55f3-3fxf</a>] -
+  LTI 1.1 launch authentication bypass via unknown consumer key (empty OAuth secret)</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-r564-vg65-44h9">GHSA-r564-vg65-44h9</a>] -
+  Tenant administrator can escalate to global administrator</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-363f-fqxp-8h5g">GHSA-363f-fqxp-8h5g</a>] -
+  Arbitrary process execution on the media worker via the VideoGrid REST endpoint</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-qcxr-w4w3-6xgr">GHSA-qcxr-w4w3-6xgr</a>] -
+  Anonymous disclosure of series metadata and access control lists due to a defunct permission check</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-4w8f-xx35-m736">GHSA-4w8f-xx35-m736</a>] -
+  Privilege escalation to ROLE_SUDO via missing system-role check</li>
+<li>[<a href="https://github.com/opencast/opencast/security/advisories/GHSA-pr67-6vm7-2xx9">GHSA-pr67-6vm7-2xx9</a>] -
+  Missing ownership check lets authenticated users attach their jobs to other users' job trees</li>
+</ul>
+<p>This version also fixes the login redirect for anonymous users opening protected <code>index.html</code> pages, e.g. of the editor
+or Studio. Instead of being sent to the login page, they got an HTTP 403 error
+(<a href="https://github.com/opencast/opencast/issues/8368">#8368</a>).
+If you maintain your own security configuration in <code>etc/security/</code>, change the entry <code>**/index.html</code> in the list
+<code>redirectingPathPatterns</code> to <code>/**/index.html</code>.</p>
+<p>Add regex support for <code>match-value</code> in <code>configure-by-dcterm</code> operation
+(<a href="https://github.com/opencast/opencast/pull/7840">#7840</a>).</p>
+<p>The default workflows <code>fast</code> and <code>partial-publish</code> now retry a failed <code>publish-engage</code> operation once before failing.
+Both workflows set <code>max-attempts: 2</code> on <code>publish-engage</code>, but without a <code>retry-strategy</code> this had no effect: a failed
+operation was never retried, and since Opencast 21.0 this combination also logs a warning on every workflow run. The
+operation now additionally sets <code>retry-strategy: retry</code>, so <code>max-attempts</code> takes effect as intended and the warning is
+gone. If you use customized copies of these workflows, or other workflows that set <code>max-attempts</code> without a
+<code>retry-strategy</code>, you may want to apply the same change. Otherwise <code>max-attempts</code> stays without effect.</p>
+<p>If the ingest service cannot fetch content from a URL a client specified (e.g. the <code>mediaUri</code> of
+<code>/ingest/addMediaPackage</code>, or the <code>url</code> of <code>/ingest/addTrack</code>, <code>/ingest/addPartialTrack</code>, <code>/ingest/addCatalog</code> and
+<code>/ingest/addAttachment</code>), the request now fails with HTTP 400 instead of HTTP 500. This covers unreachable hosts, error
+responses of the remote server, downloads which break off and URLs without a file name extension. The response body
+names the URL (without user information or query) and the reason. Opencast logs a single warning instead of a stack
+trace. Such a failure is now considered a problem of the request. It no longer puts the ingest service into the
+<code>WARNING</code> state, or into the <code>ERROR</code> state if <code>max.attempts</code> is configured. Failures to store the downloaded content,
+e.g. because the disk is full, still affect the service state.</p>
+<p>The FreeMarker engine used to render templates (e.g. email templates or workflow operation settings such as the publish
+URL pattern) is now restricted: templates can no longer instantiate Java classes (<code>?new</code> built-in), access the Java API
+(<code>?api</code> built-in) or load other templates (<code>#include</code>/<code>&lt;#include&gt;</code>, <code>#import</code>/<code>&lt;#import&gt;</code>). Templates that relied on
+these features now fail to process; the failure is logged with details to <code>data/log/opencast.log</code>.</p>
+<p>For more details, please also take a look at the <a href="../changelog/opencast-21/">full changelog</a>.</p>
 <h2 id="opencast-210">Opencast 21.0</h2>
 <p>For more details, please also take a look at the <a href="../changelog/opencast-21/">full changelog</a>. If you want to update Opencast
 from a previous version, you should also read the <a href="../upgrade/">upgrade guide</a>.</p>
