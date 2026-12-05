@@ -1,7 +1,43 @@
-commit 55a5a55fd6c010d5979e9c06e9117b6bdd63519e
+commit 5e3e2a3e1e25a20ae929bb05dae80ffab727aac5
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Fri Dec 4 23:54:39 2026 +0100
+Date:   Sat Dec 5 22:45:19 2026 +0100
 
-    Migrate tests to JUnit Jupiter and test the build with Java 25 (21.x) (#8471)
+    Silence Docutil test output (#8461)
     
-    21.x version of https://github.com/opencast/opencast/pull/8304
+    This PR silences the error output in the DocUtil tests, but keeps the
+    tests otherwise intact. These tests were spitting out huge stack traces
+    which are correct in the sense that they are errors and (normally)
+    should surface to the logs. The issue lies in that during the build they
+    *look* like things are broken. So just don't log the output - the test
+    is looking at other things anyway.
+    
+    
+    ### How to test this patch
+    
+    Build `common` with and without this. Notice the rather large stack
+    traces disappear
+    
+    ### AI Usage
+    
+    N/A
+    
+    ### Your pull request should…
+    
+    * [x] have a concise title
+    * [ ] ~[close an accompanying
+    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
+    if one exists~
+    * [x] [be against the correct
+    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
+    * [ ] ~include migration scripts and documentation, if appropriate~
+    * [x] pass automated tests
+    * [x] have a clean commit history
+    * [x] does not incorrectly update the submodules
+    * [x] [have proper commit messages (title and body) for all
+    commits](https://medium.com/@steveamaza/e028865e5791)
+    * [ ] ~explain why it needs to be merged into the legacy branch, if it
+    is targeting the legacy branch~
+    * [ ] ~include a [release
+    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
+    if a feature, or supports a feature (ie, backend part of a frontend
+    feature)~
