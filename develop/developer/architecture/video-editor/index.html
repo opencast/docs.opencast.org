@@ -11,7 +11,7 @@
     
     <link rel="shortcut icon" href="../../img/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>Architecture - Administration Guide</title>
+    <title>Video editor - Developer Guide</title>
     <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
     <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
     <link href="../../css/base.css" rel="stylesheet">
@@ -41,9 +41,7 @@
 
     </script>
     <script src="../../js/base.js"></script>
-      <script src="../../javascript/extra.js"></script>
-      <script src="../../javascript/popper.js"></script>
-      <script src="../../javascript/tippy.js"></script> 
+      <script src="../../javascript/extra.js"></script> 
 </head>
 
 <body>
@@ -65,20 +63,20 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../videoeditor.frontend/" class="btn btn-xs btn-default pull-right">
+      <a href="../../license/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../videoeditor.frontend/" class="btn btn-xs btn-link">
-        Frontend
+      <a href="../../license/" class="btn btn-xs btn-link">
+        Licenses and Legal Matters
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../videoeditor.overview/" class="btn btn-xs btn-default pull-left">
+      <a href="../stream-security/" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../videoeditor.overview/" class="btn btn-xs btn-link">
-        Overview
+        Previous</a><a href="../stream-security/" class="btn btn-xs btn-link">
+        Stream security
       </a>
     </div>
     
@@ -88,9 +86,25 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     <h1 id="video-editor-architecture">Video Editor: Architecture</h1>
 <h2 id="modules-of-the-video-editor">Modules Of The Video Editor</h2>
-<p>The Video Editor consists of the following modules. Additional to this there is a Workflow Operation Handler within the
-Conductor module that provides the UI elements for the Video Editor.</p>
+<p>The Video Editor consists of the following modules.</p>
 <ul>
+<li>editor<ul>
+<li>The editor frontend, built from the <a href="https://github.com/opencast/editor">opencast/editor</a> repository.</li>
+</ul>
+</li>
+<li>editor-service-api<ul>
+<li>API for the editor backend, which the editor frontend talks to.</li>
+</ul>
+</li>
+<li>editor-service<ul>
+<li>Implementation of the editor backend. It provides the editing data of an event, stores the cutting information
+  and starts the selected workflow.</li>
+</ul>
+</li>
+<li>editor-service-remote<ul>
+<li>Remote implementation of the editor backend to enable load balancing in a distributed setup.</li>
+</ul>
+</li>
 <li>silencedetection-api<ul>
 <li>API for the silence detection</li>
 </ul>
@@ -120,11 +134,15 @@ Conductor module that provides the UI elements for the Video Editor.</p>
 </li>
 <li>videoeditor-ffmpeg-impl<ul>
 <li>The Video Editor service creates new media files that will be cut based on the information provided in a SMIL
-  file. In the current implementation GStreamer with the gnonlin module is used to process the files.</li>
+  file. FFmpeg is used to process the files.</li>
 </ul>
 </li>
 <li>videoeditor-remote<ul>
 <li>Remote implementation of the video editor service to enable load balancing in a distributed setup.</li>
+</ul>
+</li>
+<li>smil-workflowoperation, videoeditor-workflowoperation<ul>
+<li>Workflow operations using the services above, e.g. to process SMIL files and to cut media.</li>
 </ul>
 </li>
 </ul>
@@ -179,20 +197,20 @@ and namespace extensions have been made to make sure that Opencast is able to fi
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../videoeditor.frontend/" class="btn btn-xs btn-default pull-right">
+      <a href="../../license/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../videoeditor.frontend/" class="btn btn-xs btn-link">
-        Frontend
+      <a href="../../license/" class="btn btn-xs btn-link">
+        Licenses and Legal Matters
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../videoeditor.overview/" class="btn btn-xs btn-default pull-left">
+      <a href="../stream-security/" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../videoeditor.overview/" class="btn btn-xs btn-link">
-        Overview
+        Previous</a><a href="../stream-security/" class="btn btn-xs btn-link">
+        Stream security
       </a>
     </div>
     
@@ -203,7 +221,7 @@ and namespace extensions have been made to make sure that Opencast is able to fi
 
 <footer class="container-fluid wm-page-content">
       <p>
-        <a href="https://github.com/opencast/opencast/edit/develop/docs/guides/admin/docs/configuration/videoeditor.architecture.md"><i class="fa fa-github"></i>
+        <a href="https://github.com/opencast/opencast/edit/develop/docs/guides/developer/docs/architecture/video-editor.md"><i class="fa fa-github"></i>
 Edit on GitHub</a>
       </p>
   <p>Documentation built with <a href="https://www.mkdocs.org/">MkDocs</a> using <a href="https://github.com/gristlabs/mkdocs-windmill">Windmill</a> theme by Grist Labs.</p>

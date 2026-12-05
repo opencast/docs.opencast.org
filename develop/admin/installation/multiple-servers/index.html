@@ -11,7 +11,7 @@
     
     <link rel="shortcut icon" href="../../img/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>Multiple Servers - Administration Guide</title>
+    <title>Production: Multiple Servers - Administration Guide</title>
     <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
     <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
     <link href="../../css/base.css" rel="stylesheet">
@@ -67,20 +67,20 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../prereleases/" class="btn btn-xs btn-default pull-right">
+      <a href="../../registration/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../prereleases/" class="btn btn-xs btn-link">
-        Prerelease Testing
+      <a href="../../registration/" class="btn btn-xs btn-link">
+        Register Your Installation
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../ansible/" class="btn btn-xs btn-default pull-left">
+      <a href="../../configuration/firewall/" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../ansible/" class="btn btn-xs btn-link">
-        Ansible
+        Previous</a><a href="../../configuration/firewall/" class="btn btn-xs btn-link">
+        Firewall
       </a>
     </div>
     
@@ -94,28 +94,29 @@ practices and presents what a lot of people are running.</em></p>
 <h2 id="step-1-install-opencast">Step 1: Install Opencast</h2>
 <p>Opencast consists of a large set of modules which together build the whole system. In a distributed set-up, different
 kinds of nodes are basically only defined by the existence or absence of specific modules.</p>
-<p>While it is possible to stick together a system module by module, opencast comes with a set of pre-defined distribution
-which can directly be built and installed. To build these distributions, you would compile Opencast just like it is
-outlined in the basic installation guides and will then find a set of different distributions, both as archive and in a
-separate directory.</p>
-<p>You will find a list of all available distributions attached to each release.
-Take a look at <a href="https://github.com/opencast/opencast/releases/latest">the latest release on GitHub</a> to see the
-currently available distributions.</p>
-<p>The same distributions can be found in the packages provided in the Opencast RPM and Debian repositories.
-These packages will automatically install all dependencies for a given node type.
-For example, to install an Opencast worker node, you would install the package <code>opencast-worker</code>.</p>
+<p>Opencast comes with a set of pre-defined distributions for these node types, like <code>admin</code>, <code>presentation</code> and <code>worker</code>.
+Both installation methods provide them:</p>
+<ul>
+<li>The <a href="../debs/">Debian/Ubuntu</a> and <a href="../rpm-el/">RHEL/Rocky/AlmaLinux</a> repositories have one package per distribution,
+  which also installs all dependencies for that node type. For example, to install an Opencast worker node, you would
+  install the package <code>opencast-worker</code>.</li>
+<li>There is one <a href="../docker-local/#multiple-servers">container image</a> per distribution, e.g.
+  <code>quay.io/opencast/worker</code>.</li>
+</ul>
 <p>The following list describes possible set-ups:</p>
 <h3 id="all-in-one">All-In-One</h3>
-<p>This is the default set-up described in the basic installation guides. It works fine for testing purposes. It should
+<p>This is the default set-up described in the installation guides. It works fine for testing purposes. It should
 usually not be used in production. It is not distributed but is listed here to have a comprehensive list of predefined
 distributions.</p>
 <h3 id="two-server-set-up">Two-Server Set-up</h3>
 <p>This set-up is the minimum set-up recommended for productive use. It will separate the video processing from the rest of
 the system, making the user-facing parts of your system much less affected by heavier loads.</p>
+<p>Distributions: <code>adminpresentation</code> and <code>worker</code></p>
 <h3 id="three-or-more-server-set-up">Three (or more) Server Set-up</h3>
-<p>While in the last example we have created one combined node for both the administrative tools and the workers, in this
-example we will split it into dedicated worker and admin nodes. Using this set-up it is easy to increase the systems
-performance simply by adding further worker nodes to the system.</p>
+<p>While in the last example we have created one combined node for both the administrative tools and the presentation, in
+this example we will split it into dedicated admin and presentation nodes. Using this set-up it is easy to increase the
+systems performance simply by adding further worker nodes to the system.</p>
+<p>Distributions: <code>admin</code>, <code>presentation</code> and one or more <code>worker</code></p>
 <h2 id="step-2-set-up-nfs-server">Step 2: Set-Up NFS Server</h2>
 <p>Though it is possible to have Opencast run without shared storage, it is still a good idea to do so, as hard links can
 be used to link files instead of copying them and not everything has to be tunneled over HTTP.</p>
@@ -163,7 +164,7 @@ directory only.</p>
 <p>First make sure to follow the <a href="../../configuration/database/">regular database set-up</a>.</p>
 <p>Do not forget to set the user also for the remote servers and grant them the necessary rights. Additionally, you need to
 configure your firewall:</p>
-<pre><code>-A INPUT -p tcp -s 131.173.172.190 --dport 3306 -m state --state NEW,ESTABLISHED -j ACCEPT
+<pre><code>-A INPUT -p tcp -s 198.51.100.42 --dport 3306 -m state --state NEW,ESTABLISHED -j ACCEPT
 </code></pre>
 <h2 id="step-4-configure-opencast">Step 4: Configure Opencast</h2>
 <p>You already configured your database, but there is some more configuration you have to do. First of all you should
@@ -201,20 +202,20 @@ set all servers to use the same URL (e.g. URL of the admin node).</p>
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../prereleases/" class="btn btn-xs btn-default pull-right">
+      <a href="../../registration/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../prereleases/" class="btn btn-xs btn-link">
-        Prerelease Testing
+      <a href="../../registration/" class="btn btn-xs btn-link">
+        Register Your Installation
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../ansible/" class="btn btn-xs btn-default pull-left">
+      <a href="../../configuration/firewall/" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../ansible/" class="btn btn-xs btn-link">
-        Ansible
+        Previous</a><a href="../../configuration/firewall/" class="btn btn-xs btn-link">
+        Firewall
       </a>
     </div>
     

@@ -115,7 +115,7 @@ $ ./bin/start-opencast
 <h2 id="install-dependencies">Install Dependencies</h2>
 <p>Please make sure to install the following dependencies.</p>
 <p>Required:</p>
-<pre><code>java-17-openjdk-devel
+<pre><code>java-21-openjdk-devel
 ffmpeg &gt;= 3.2.4
 maven &gt;= 3.6
 python
@@ -135,6 +135,18 @@ install them.</p>
 hunspell &gt;= 1.2.8
 synfig
 </code></pre>
+<h3 id="macos">macOS</h3>
+<p>Opencast does not officially support macOS, but building and running a development version there usually works.
+Install Xcode from the Mac App Store and get the other dependencies from <a href="https://brew.sh">Homebrew</a>:</p>
+<pre><code>brew install openjdk@21 maven ffmpeg tesseract hunspell synfig
+</code></pre>
+<p>Run OpenSearch as a container using the compose files in <code>docs/scripts/devel-dependency-containers/</code>. They build an
+image with the required <code>analysis-icu</code> plugin:</p>
+<pre><code>cd docs/scripts/devel-dependency-containers
+docker compose up -d
+</code></pre>
+<p>Opencast uses <code>ffprobe</code> to analyze media. If Opencast cannot find it, link it from the FFmpeg installation into your
+path, e.g. <code>ln -s "$(brew --prefix ffmpeg)/bin/ffprobe" /usr/local/bin/ffprobe</code>.</p>
 <h2 id="build-opencast">Build Opencast</h2>
 <p>You can now build opencast by changing into your opencast directory and running:</p>
 <pre><code>$ ./mvnw clean install [Options]
@@ -252,7 +264,7 @@ configure an npm cache by setting an environment variable before running Maven. 
 % ./mvnv clean install ...
 </code></pre>
 <h3 id="jdk-version">JDK Version</h3>
-<p>Some IDEs attempt to use the most recent version of the JDK. Make sure that your IDE uses JDK 11.</p>
+<p>Some IDEs attempt to use the most recent version of the JDK. Make sure that your IDE uses JDK 21.</p>
 <h2 id="recommended-development-tools">Recommended Development Tools</h2>
 <p>While you can use any IDE or editor you like, we recommend the following tools.</p>
 <h3 id="intellij-idea-ide-community-edition">IntelliJ IDEA IDE Community Edition</h3>
@@ -266,7 +278,7 @@ configure an npm cache by setting an environment variable before running Maven. 
 <li>Search for projects recursively</li>
 <li>Uncheck all listed profiles</li>
 <li>Check all projects to import</li>
-<li>Select JDK 17, it should be somewhere around <code>/usr/lib/jvm/java-17-openjdk</code> depending on your current system</li>
+<li>Select JDK 21, it should be somewhere around <code>/usr/lib/jvm/java-21-openjdk</code> depending on your current system</li>
 </ul>
 <p>Now Idea should import the projects, it could take some time, you can make it faster by following <a href="#slow-intellij-idea-fix">this</a>.</p>
 <h4 id="setup-code-style">Setup Code Style</h4>

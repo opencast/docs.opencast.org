@@ -11,7 +11,7 @@
     
     <link rel="shortcut icon" href="../img/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>Overview - Administration Guide</title>
+    <title>Choosing an Installation - Administration Guide</title>
     <link href="../css/bootstrap-3.3.7.min.css" rel="stylesheet">
     <link href="../css/font-awesome-4.7.0.css" rel="stylesheet">
     <link href="../css/base.css" rel="stylesheet">
@@ -34,12 +34,7 @@
         
         var pageToc = [
           {title: "Install Opencast", url: "#_top", children: [
-              {title: "Installation from Repository", url: "#installation-from-repository" },
-              {title: "Installation with Docker", url: "#installation-with-docker" },
-              {title: "Installation from Source", url: "#installation-from-source" },
-              {title: "Installation Across Multiple Servers", url: "#installation-across-multiple-servers" },
-              {title: "Installation via Script", url: "#installation-via-script" },
-              {title: "Prerelease repository testing", url: "#prerelease-repository-testing" },
+              {title: "Production Systems", url: "#production-systems" },
           ]},
         ];
 
@@ -74,15 +69,15 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
       <a href="server-requirements/" class="btn btn-xs btn-link">
-        Hardware Requirements
+        Requirements
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../changelog/older-versions/opencast-2.x/" class="btn btn-xs btn-default pull-left">
+      <a href=".." class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../changelog/older-versions/opencast-2.x/" class="btn btn-xs btn-link">
-        Opencast 2.x
+        Previous</a><a href=".." class="btn btn-xs btn-link">
+        Home
       </a>
     </div>
     
@@ -91,62 +86,32 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="install-opencast">Install Opencast</h1>
-<p>Server requirements higly depend on on processed material.
-There are a few hints about a sensible machine setup to run Opencast on:</p>
+<p>Before installing Opencast, take a look at the <a href="server-requirements/">requirements</a>.</p>
+<p>There are two supported ways of installing Opencast. Both give you a pre-built Opencast and all tools it needs, and
+both are suitable for test systems as well as for production:</p>
 <ul>
-<li><a href="server-requirements/">Hardware requirements</a></li>
-</ul>
-<p>Since Opencast is written in Java, you may also need to ensure to have the correct version of Java installed.
-On fresh installations, the packages will usually take care about that.</p>
-<ul>
-<li><a href="java-version/">Java version requirements</a></li>
-</ul>
-<h2 id="installation-from-repository">Installation from Repository</h2>
-<p>There are package repositories available for multiple operating systems. It provides packages containing pre-configured and
-pre-built Opencast installations.</p>
-<ul>
-<li><a href="rpm-el/">Red Hat 9/10 based</a><ul>
-<li><a href="rpm-el/">RedHat Enterprise Linux</a></li>
-<li><a href="rpm-el/">CentOS Stream</a></li>
-<li>…</li>
+<li><strong>Packages</strong> for Debian/Ubuntu and RHEL/Rocky/AlmaLinux.
+  Opencast is installed and updated like any other software on the server and runs as a system service.
+  Choose this if you manage your servers with the distribution's package manager.<ul>
+<li><a href="debs/">Install on Debian/Ubuntu</a></li>
+<li><a href="rpm-el/">Install on RHEL/Rocky/AlmaLinux</a></li>
 </ul>
 </li>
-<li><a href="debs/">Debian based</a><ul>
-<li><a href="debs/">Debian</a></li>
-<li><a href="debs/">Ubuntu</a></li>
+<li><strong>Container images</strong> for Docker, Podman or other container engines.
+  Choose this if you already run services in containers, or if you want to try out Opencast on your own machine with
+  a single command.<ul>
+<li><a href="docker-local/">Install via Containers</a></li>
 </ul>
 </li>
 </ul>
-<h2 id="installation-with-docker">Installation with Docker</h2>
-<p>You can also use Docker to quickly install or test Opencast. There are multiple Docker images available for installing
-Opencast on either a single or multiple server.</p>
-<ul>
-<li><a href="docker-local/">Testing Locally with Docker</a></li>
-</ul>
-<h2 id="installation-from-source">Installation from Source</h2>
-<p>These guides will help you to build Opencast, including all necessary third party tools.
-This method will most likely work on all Unix-like systems and should be very similar on undocumented systems.</p>
-<ul>
-<li><a href="source-linux/">Linux</a></li>
-<li><a href="source-macosx/">macOS</a> (no official support)</li>
-</ul>
-<h2 id="installation-across-multiple-servers">Installation Across Multiple Servers</h2>
-<p>For production systems, it is recommended to install Opencast across multiple servers to separate the processing,
-management and presentation layer, so that, for example, even if the processing layer is under full load, users can
-still watch recordings unaffected since the presentation layer is running on a separate machine.</p>
+<p>After the installation, continue with the <a href="../configuration/basic/">basic configuration</a>.</p>
+<h2 id="production-systems">Production Systems</h2>
+<p>An installation on a single server is fine for testing and smaller set-ups. For production systems, it is recommended
+to install Opencast across multiple servers to separate the processing, management and presentation layer. That way,
+users can still watch recordings unaffected, even if the processing layer is under full load:</p>
 <ul>
 <li><a href="multiple-servers/">Installation Across Multiple Servers</a></li>
 </ul>
-<h2 id="installation-via-script">Installation via Script</h2>
-<p>We provide configuration scripts to install and configure Opencast automatically.  These scripts rely on the
-packages from the repository above.</p>
-<ul>
-<li><a href="ansible/">Ansible</a></li>
-</ul>
-<h2 id="prerelease-repository-testing">Prerelease repository testing</h2>
-<p>We build nightly packages in all of our packaging types.  The <a href="prereleases/">prerelease documentation</a> documents how
-to enable it.  This packaging is only for experts and should not be used by anyone aside from an experienced Opencast
-adopter.</p>
 
   <br>
     
@@ -164,15 +129,15 @@ adopter.</p>
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
       <a href="server-requirements/" class="btn btn-xs btn-link">
-        Hardware Requirements
+        Requirements
       </a>
     </div>
     
     <div class="wm-article-nav">
-      <a href="../changelog/older-versions/opencast-2.x/" class="btn btn-xs btn-default pull-left">
+      <a href=".." class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
-        Previous</a><a href="../changelog/older-versions/opencast-2.x/" class="btn btn-xs btn-link">
-        Opencast 2.x
+        Previous</a><a href=".." class="btn btn-xs btn-link">
+        Home
       </a>
     </div>
     

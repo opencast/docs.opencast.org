@@ -11,7 +11,7 @@
     
     <link rel="shortcut icon" href="../../img/favicon.ico">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" />
-    <title>Hardware Requirements - Administration Guide</title>
+    <title>Requirements - Administration Guide</title>
     <link href="../../css/bootstrap-3.3.7.min.css" rel="stylesheet">
     <link href="../../css/font-awesome-4.7.0.css" rel="stylesheet">
     <link href="../../css/base.css" rel="stylesheet">
@@ -33,7 +33,11 @@
       var is_top_frame = false;
         
         var pageToc = [
-          {title: "Hardware Requirements", url: "#_top", children: [
+          {title: "Requirements", url: "#_top", children: [
+              {title: "Hardware", url: "#hardware" },
+              {title: "Operating System", url: "#operating-system" },
+              {title: "Additional Services", url: "#additional-services" },
+              {title: "Java", url: "#java" },
           ]},
         ];
 
@@ -63,12 +67,12 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../java-version/" class="btn btn-xs btn-default pull-right">
+      <a href="../debs/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../java-version/" class="btn btn-xs btn-link">
-        Java Versions
+      <a href="../debs/" class="btn btn-xs btn-link">
+        Install on Debian/Ubuntu
       </a>
     </div>
     
@@ -76,7 +80,7 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
       <a href="../" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
         Previous</a><a href="../" class="btn btn-xs btn-link">
-        Overview
+        Choosing an Installation
       </a>
     </div>
     
@@ -84,7 +88,8 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     
 
-    <h1 id="hardware-requirements">Hardware Requirements</h1>
+    <h1 id="requirements">Requirements</h1>
+<h2 id="hardware">Hardware</h2>
 <p>The resources Opencast needs highly depend on what and how much material you process on your cluster
 and how you configured your Opencast.
 Thus, treat this as a sensible starting point for testing out Opencast, nothing more.</p>
@@ -99,6 +104,54 @@ Thus, treat this as a sensible starting point for testing out Opencast, nothing 
 <li>Video processing is hard work and mostly profits from more CPU power</li>
 <li>More memory is only necessary for very large installations or with some special use-cases</li>
 </ul>
+<h2 id="operating-system">Operating System</h2>
+<p>Opencast runs on Linux.
+Which distributions and versions are supported depends on the installation method:</p>
+<ul>
+<li><a href="../debs/">Debian/Ubuntu packages</a></li>
+<li><a href="../rpm-el/">RHEL/Rocky/AlmaLinux packages</a></li>
+<li><a href="../docker-local/">Container images</a></li>
+</ul>
+<h2 id="additional-services">Additional Services</h2>
+<p>Opencast requires a few additional services.
+They do not need to run on the same machine as Opencast:</p>
+<ul>
+<li><strong>OpenSearch 3.x</strong> with the <code>analysis-icu</code> plugin, used as search index.
+  See the <a href="../../configuration/searchindex/opensearch/">OpenSearch configuration</a>.</li>
+<li><strong>A database</strong> for production use: MariaDB or PostgreSQL.
+  The built-in H2 database is fine for testing, but cannot be upgraded or used in a cluster.
+  See the <a href="../../configuration/database/">database configuration</a>.</li>
+</ul>
+<h2 id="java">Java</h2>
+<p>The Opencast packages and container images already come with the right Java version.
+You only need to take care of this if you run Opencast in some other way.</p>
+<p>This is a list of Opencast versions and the versions of OpenJDK they require:</p>
+<table>
+<thead>
+<tr>
+<th>Opencast</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>≥ 18.x</td>
+<td>21</td>
+</tr>
+<tr>
+<td>16.x - 17.x</td>
+<td>17</td>
+</tr>
+<tr>
+<td>9.x - 16.x</td>
+<td>11</td>
+</tr>
+<tr>
+<td>≤ 9.x</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
 
   <br>
     
@@ -111,12 +164,12 @@ Thus, treat this as a sensible starting point for testing out Opencast, nothing 
   <div class="row wm-article-nav-buttons" role="navigation" aria-label="navigation">
     
     <div class="wm-article-nav pull-right">
-      <a href="../java-version/" class="btn btn-xs btn-default pull-right">
+      <a href="../debs/" class="btn btn-xs btn-default pull-right">
         Next
         <i class="fa fa-chevron-right" aria-hidden="true"></i>
       </a>
-      <a href="../java-version/" class="btn btn-xs btn-link">
-        Java Versions
+      <a href="../debs/" class="btn btn-xs btn-link">
+        Install on Debian/Ubuntu
       </a>
     </div>
     
@@ -124,7 +177,7 @@ Thus, treat this as a sensible starting point for testing out Opencast, nothing 
       <a href="../" class="btn btn-xs btn-default pull-left">
         <i class="fa fa-chevron-left" aria-hidden="true"></i>
         Previous</a><a href="../" class="btn btn-xs btn-link">
-        Overview
+        Choosing an Installation
       </a>
     </div>
     
