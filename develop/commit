@@ -1,108 +1,15 @@
-commit c18d947f6b59d446f88202f773179c0eb6f56004
+commit b8b7f74fa0a5bc907d2c4b2fef98b99af59675a6
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 5 00:31:24 2026 +0100
+Date:   Sat Dec 5 01:02:32 2026 +0100
 
-    Migrate tests to JUnit Jupiter and test the build with Java 25 (#8304)
+    Run merge conflict check on push only (#8473)
     
-    This is the successor to #7648 by @gregorydlogan, which moved the CI
-    build from Java 23 (end of life) to Java 25 (LTS). That pull request got
-    stuck on failing tests and fell far behind `develop`. Fixing those tests
-    turned into migrating the whole test suite to JUnit Jupiter. That is
-    much bigger than the original change, so this is a fresh pull request
-    built on current `develop`. Greg's commits that are still relevant are
-    included with his authorship.
+    GitHub now blocks pull_request_target on public repositories by default,
+    so every pull request run of this workflow ended in a startup failure.
     
-    ### Why the tests in #7648 failed
+    The trigger is not needed: on every push, the action checks all open
+    pull requests against the pushed branch. Drop it instead of allowing the
+    event through an Actions policy.
     
-    #7648 removed the managed `junit:junit` dependency, but nearly all tests
-    still used the JUnit 4 API. They only compiled because `json-simple`
-    pulled in `junit:junit:4.10` transitively. Surefire then added the JUnit
-    vintage engine on its own, and that engine refuses JUnit versions older
-    than 4.12. The result was `TestEngine with ID 'junit-vintage' failed to
-    discover tests`.
-    
-    Since then `json-simple` has been removed from `develop` (#7944). Simply
-    removing JUnit 4 now means the tests do not compile at all. Rather than
-    bringing JUnit 4 back, this pull request removes it completely.
-    
-    ### What changed
-    
-    All tests now use JUnit Jupiter, and JUnit 4 is no longer a dependency.
-    Most of the migration was done with OpenRewrite's `JUnit4to5Migration`
-    recipe and then fixed by hand. The libraries and APIs moved like this:
-    
-    | Before | After |
-    | --- | --- |
-    | JUnit 4.13.2 (`junit:junit`) | JUnit Jupiter 6.0.3
-    (`junit-jupiter-api`, `junit-jupiter-params`) |
-    | JUnitParams 1.0.4 (`@RunWith(JUnitParamsRunner.class)`) |
-    `@ParameterizedTest` with `@CsvSource` / `@MethodSource` |
-    | `@RunWith(Parameterized.class)` | `@ParameterizedTest` with
-    `@MethodSource` |
-    | `EasyMockRunner`, `EasyMockRule` |
-    `@ExtendWith(EasyMockExtension.class)` |
-    | `TemporaryFolder` rule | `@TempDir` |
-    | `TestWatcher` rule | `@BeforeEach` method with `TestInfo` |
-    | `@Test(expected = …)`, `ExpectedException` | `assertThrows(…)` |
-    | `@Before`, `@After`, `@BeforeClass`, `@AfterClass` | `@BeforeEach`,
-    `@AfterEach`, `@BeforeAll`, `@AfterAll` |
-    | `@Ignore`, `Assume` | `@Disabled`, `Assumptions` |
-    | `Assert.assertThat`, `JUnitMatchers` | Hamcrest's
-    `MatcherAssert.assertThat`, `Matchers` |
-    | XMLUnit 1.6 (`xmlunit:xmlunit`, needs JUnit 4) | XMLUnit 2.14.0
-    (`org.xmlunit:xmlunit-core`) |
-    | EasyMock 5.5.0 | EasyMock 5.6.0 |
-    
-    Assertion messages moved from the first to the last argument, as Jupiter
-    expects.
-    
-    Modules declare `junit-jupiter-api` (and `junit-jupiter-params` where
-    needed) rather than the `junit-jupiter` aggregate, because the
-    dependency analysis would flag the aggregate as unused. Surefire adds
-    the matching engine automatically.
-    
-    In CI, the second build job now uses Java 25 instead of Java 23. Karaf
-    4.4.x still does not run on Java 25, so building the assemblies and
-    testing the running cluster stay on Java 21, which remains the supported
-    runtime. The workflow comment now says this.
-    
-    ### Things worth a look
-    
-    Most of the diff is mechanical, but the following needed manual fixes
-    after OpenRewrite:
-    
-    - `PropertiesTest`: the converted `@CsvSource` rows kept the `|`
-    separator from JUnitParams, so `delimiter = '|'` is set explicitly.
-    - Replacements for `TemporaryFolder.newFolder()` now use
-    `Files.createTempDirectory(…)`. The recipe's version created the same
-    directory twice in some tests.
-    - `AssetManagerSecurityTest`: parameter factory methods return
-    `Object[]`. Jupiter does not accept `Object` as the declared return
-    type.
-    - `JpaGroupRoleProviderTest`: removed a `try`/`catch` that no longer
-    compiled once the call moved into `assertThrows`.
-    - `RoleParsingTest` and `GroupParsingTest`: rewritten for XMLUnit 2 and
-    still ignore element order. I checked that they still fail if the XML
-    actually differs.
-    
-    ### Commits
-    
-    1. Null check for `response.getEntity()` in `JobUtil` (Greg, from #7648)
-    2. IntelliJ clean-ups in `JobTest` (Greg, from #7648)
-    3. Update EasyMock to 5.6.0 and JUnit Jupiter to 6.0.3
-    4. Replace XMLUnit 1 with XMLUnit 2 (still on JUnit 4)
-    5. Migrate all tests from JUnit 4 to JUnit Jupiter
-    6. Test the build with Java 25 instead of Java 23
-    
-    ### Testing
-    
-    - **Java 21:** ran the same steps as CI: `spotless:check`, `clean
-    install -Pnone` of all modules including the frontends, and the
-    assemblies build. All succeeded.
-    - **Java 25:** full build with all tests succeeded.
-    - **Test count:** 2123 test cases ran, with no failures and 4 skips
-    (tests that were already ignored on `develop`). `develop` has 2074
-    `@Test` methods; this branch has 2065 `@Test` plus 10
-    `@ParameterizedTest`. No tests were lost in the migration.
-    
-    Closes #7648.
+    Also pin the action to a full commit SHA instead of the mutable v3
+    branch, since it runs with a token that can write to pull requests.
