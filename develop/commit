@@ -1,15 +1,20 @@
-commit b8b7f74fa0a5bc907d2c4b2fef98b99af59675a6
+commit 209a0ffd8f0b823d32c027a2046bed10c95cc643
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 5 01:02:32 2026 +0100
+Date:   Sat Dec 5 01:13:12 2026 +0100
 
-    Run merge conflict check on push only (#8473)
+    Check ICLA without third-party actions (#8477)
     
-    GitHub now blocks pull_request_target on public repositories by default,
-    so every pull request run of this workflow ended in a startup failure.
+    Post the comment with the GitHub CLI instead of
+    thollander/actions-comment-pull-request and run apereocla with pipx
+    instead of setting up Python with actions/setup-python. Both tools are
+    part of the runner image, so the workflow, which runs with a token that
+    can write to pull requests, no longer depends on any external action.
     
-    The trigger is not needed: on every push, the action checks all open
-    pull requests against the pushed branch. Drop it instead of allowing the
-    event through an Actions policy.
+    Running apereocla with pipx also installs it into an isolated
+    environment instead of the system Python, and pins it to a fixed
+    version.
     
-    Also pin the action to a full commit SHA instead of the mutable v3
-    branch, since it runs with a token that can write to pull requests.
+    Pass the user name and pull request number to the shell through
+    environment variables instead of interpolating them into the commands.
+    
+    This drops an unpinned action run with write access to the repository.
