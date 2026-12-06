@@ -300,22 +300,18 @@ To use it in IntelliJ, follow these steps:</p>
 <li>Go to settings → Tools → Checkstyle</li>
 <li>Click on the plus icon</li>
 <li>Add a description</li>
-<li>Select “Use a local Checkstyle file“</li>
-<li>Fill the blanks:<ul>
-<li>checkstyle.header.file: <code>/docs/checkstyle/checkstyle-header.txt</code></li>
-</ul>
-</li>
+<li>Select “Use a local Checkstyle file“ and choose <code>docs/checkstyle/opencast-checkstyle.xml</code></li>
 </ol>
 </li>
 </ul>
 <p>To use the plugin, you can run manually the check-style plugin through the menu View → Tool Windows → Checkstyle.</p>
 <h4 id="automatic-code-formatting">Automatic Code Formatting</h4>
 <p>Some of the style rules are not just checked but fixed automatically by the
-<a href="https://github.com/diffplug/spotless">Spotless</a> Maven plugin, above all the import order, which is
-tedious to get right by hand. Spotless runs as part of every build, before Checkstyle, so a normal</p>
+<a href="https://github.com/diffplug/spotless">Spotless</a> Maven plugin, above all the import order and the
+license header, which are tedious to get right by hand. Spotless runs as part of every build, before Checkstyle, so a normal</p>
 <pre><code>./mvnw install
 </code></pre>
-<p>will silently repair the imports of the modules it builds. You can also run it on its own, either
+<p>will silently repair the Java sources of the modules it builds. You can also run it on its own, either
 for the whole repository or for single modules:</p>
 <pre><code>./mvnw spotless:apply
 ./mvnw -pl modules/&lt;module&gt; spotless:apply
@@ -326,13 +322,16 @@ be merged.</p>
 <p>What Spotless takes care of:</p>
 <ul>
 <li>the import order and grouping, including the removal of unused imports</li>
-<li>a final newline at the end of every file</li>
+<li>the license header from <code>docs/checkstyle/opencast-header.txt</code>, followed by a single blank line</li>
+<li>trailing whitespace</li>
+<li>Unix line endings and a final newline at the end of every file</li>
 </ul>
-<p>Everything else, including the license header and the indentation, is only checked by Checkstyle and
-still has to be written correctly by hand.</p>
+<p>It also rejects star imports (<code>import foo.*;</code>), which it cannot fix on its own.</p>
+<p>Everything else, including the indentation, is only checked by Checkstyle and still has to be
+written correctly by hand.</p>
 <p>One limitation worth knowing: Spotless reads imports line by line and cannot handle a single import
-statement wrapped over two lines. Should you ever need such an import, add the file to the
-<code>&lt;excludes&gt;</code> of the plugin configuration in the root <code>pom.xml</code>.</p>
+statement wrapped over two lines. Never wrap imports, even if they are longer than 120 characters;
+Checkstyle does not apply the line length limit to them.</p>
 <p>Now your IDE should be ready for developing.</p>
 <h4 id="slow-intellij-idea-fix">Slow IntelliJ IDEA Fix</h4>
 <p>Edit following file</p>
