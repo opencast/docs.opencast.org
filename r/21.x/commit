@@ -1,43 +1,16 @@
-commit 5e3e2a3e1e25a20ae929bb05dae80ffab727aac5
+commit 953277b3cfb65574444b24063ea7705bfa116ce8
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 5 22:45:19 2026 +0100
+Date:   Tue Dec 8 00:03:18 2026 +0100
 
-    Silence Docutil test output (#8461)
+    Remove HttpClient 5 entry from the 21 upgrade guide (#8482)
     
-    This PR silences the error output in the DocUtil tests, but keeps the
-    tests otherwise intact. These tests were spitting out huge stack traces
-    which are correct in the sense that they are errors and (normally)
-    should surface to the logs. The issue lies in that during the build they
-    *look* like things are broken. So just don't log the output - the test
-    is looking at other things anyway.
+    The upgrade guide for Opencast 20 to 21 claims that Opencast now uses
+    Apache HttpClient 5. That is not the case: the migration (#8166) was
+    merged into develop only and will be part of Opencast 22. Opencast 21
+    still uses HttpClient 4, the connection pool options mentioned in the
+    entry do not exist and the `TrustedHttpClient` API is unchanged.
     
-    
-    ### How to test this patch
-    
-    Build `common` with and without this. Notice the rather large stack
-    traces disappear
-    
-    ### AI Usage
-    
-    N/A
-    
-    ### Your pull request should…
-    
-    * [x] have a concise title
-    * [ ] ~[close an accompanying
-    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
-    if one exists~
-    * [x] [be against the correct
-    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [ ] ~include migration scripts and documentation, if appropriate~
-    * [x] pass automated tests
-    * [x] have a clean commit history
-    * [x] does not incorrectly update the submodules
-    * [x] [have proper commit messages (title and body) for all
-    commits](https://medium.com/@steveamaza/e028865e5791)
-    * [ ] ~explain why it needs to be merged into the legacy branch, if it
-    is targeting the legacy branch~
-    * [ ] ~include a [release
-    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
-    if a feature, or supports a feature (ie, backend part of a frontend
-    feature)~
+    The entry likely ended up here because the migration added its note to
+    `upgrade.md` on develop while that file was still titled as the guide
+    for 20 to 21. The text was the probably copy/pasted when the guide for
+    21 was written.
