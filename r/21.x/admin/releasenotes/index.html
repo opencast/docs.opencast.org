@@ -34,6 +34,7 @@
         
         var pageToc = [
           {title: "Opencast 21: Release Notes", url: "#_top", children: [
+              {title: "Opencast 21.2", url: "#opencast-212" },
               {title: "Opencast 21.1", url: "#opencast-211" },
               {title: "Opencast 21.0", url: "#opencast-210" },
               {title: "Release Schedule", url: "#release-schedule" },
@@ -89,6 +90,167 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
     
 
     <h1 id="opencast-21-release-notes">Opencast 21: Release Notes</h1>
+<h2 id="opencast-212">Opencast 21.2</h2>
+<p>This version contains fixes for a number of security issues, one of which is rated as critical. The fixes are listed
+in order of severity rating:</p>
+<ul>
+<li><a href="https://github.com/opencast/opencast/security/advisories/GHSA-9m94-vvf2-qqjh">GHSA-9m94-vvf2-qqjh</a> -
+  Cross-tenant session takeover via <code>Host</code> header in multi-tenant installations: sessions are not bound to the
+  organization they were created for</li>
+<li><a href="https://github.com/opencast/opencast/security/advisories/GHSA-fwrq-qw6f-pj2g">GHSA-fwrq-qw6f-pj2g</a> -
+  Server-side request forgery through unvalidated URL parameters in the ingest service</li>
+<li><a href="https://github.com/opencast/opencast/security/advisories/GHSA-mv52-7v2w-g84f">GHSA-mv52-7v2w-g84f</a> -
+  Arbitrary local file read through a case-sensitive <code>file://</code> scheme guard in the ingest service</li>
+<li><a href="https://github.com/opencast/opencast/security/advisories/GHSA-jfr5-74c4-m46h">GHSA-jfr5-74c4-m46h</a> -
+  Ingest accepts the media package identifier of existing events without checking write access</li>
+</ul>
+<p>This release changed some of the behavior of Opencast, please read the following descriptions carefully:</p>
+<h3 id="ingest-service-element-locations">Ingest Service Element Locations</h3>
+<p>The ingest service now refuses a media package if one of its elements is located at a file of
+Opencast other than the one the ingest service stored for it. This affects the media packages
+passed to the <code>ingest</code> and <code>schedule</code> endpoints as the <code>mediaPackage</code> parameter.</p>
+<p>A media package handed in by a user may name any location for its tracks, catalogs and
+attachments. Opencast reads files of the working file repository, the asset manager and the
+download server directly if a location points there, and the cleanup at the end of a workflow
+deletes the files of the working file repository the elements point at. A media package naming the
+location of a file which belongs to another media package could hence be used to read or delete
+that file without permission to access the event it belongs to.</p>
+<p>An element is refused if its location</p>
+<ul>
+<li>is on one of Opencast's own hosts, which are the nodes registered in the service registry, the
+  servers of the organizations, the working file repository and the download server
+  (<code>org.opencastproject.download.url</code>), unless it is the location the working file repository
+  gave the element when it was added to this media package, or</li>
+<li>has a path starting with <code>/assets/assets/</code>, whatever its host, since this is the path of the
+  files of the asset manager.</li>
+</ul>
+<p>The request is answered with status 400 and a message naming the element. Locations anywhere else
+are not affected. They are downloaded like any other URL supplied by a user.</p>
+<p>Clients which build a media package through the ingest endpoints (<code>createMediaPackage</code>,
+<code>addTrack</code>, <code>addCatalog</code>, <code>addAttachment</code> and so on) and ingest the media package these
+return are not affected, and neither are <code>addMediaPackage</code> and <code>addZippedMediaPackage</code>. Clients
+are affected if they</p>
+<ul>
+<li>change the identifier of the media package in the XML after elements have been added to it. Use
+  <code>createMediaPackageWithID</code> to create the media package under the intended identifier instead.</li>
+<li>hand in a media package whose elements already refer to files of Opencast, for example one
+  retrieved from the asset manager or from a publication. Leave these elements out. If the media
+  package is ingested under the identifier of a scheduled event, Opencast adds the elements of
+  that event itself.</li>
+</ul>
+<h3 id="ingest-service-url-scheme-restrictions">Ingest service URL scheme restrictions</h3>
+<p>The ingest service now accepts only <code>http</code> and <code>https</code> URLs for the URL-valued parameters of its
+endpoints. This affects <code>mediaUri</code>, <code>episodeDCCatalogUri</code> and <code>seriesDCCatalogUri</code> of
+<code>addMediaPackage</code> as well as the <code>url</code> parameter of <code>addTrack</code>, <code>addPartialTrack</code>,
+<code>addCatalog</code> and <code>addAttachment</code>.</p>
+<p>Opencast already refused to fetch <code>file://</code> URLs, but that check compared the URL as a string and
+was therefore case sensitive: a URL written as <code>FILE://...</code> was not recognized as a local file and
+its content was read from the local file system and added to the media package. Other schemes which
+Java can resolve, such as <code>ftp://</code> and <code>jar:</code>, were not checked at all. The scheme is now compared
+case insensitively against <code>http</code> and <code>https</code>, and everything else is rejected. URLs without a
+host part (e.g. <code>http:example.org/file.mp4</code>) are rejected as well.</p>
+<p>Deployments that ingest media through <code>ftp://</code> URLs, or that pass local file paths as <code>file://</code>
+URLs, have to serve those files over HTTP instead.</p>
+<h3 id="internal-url-signing">Internal URL signing</h3>
+<p>When Opencast downloads the file of a media package element, it now signs the request only for
+its own file locations: the working file repository, the asset manager, the download server
+configured as <code>org.opencastproject.download.url</code> and the published files the nodes of the cluster
+serve below <code>/static</code>. Downloads from other URLs are no longer signed, even if a URL signing key
+matches them. The same goes for authenticating with the system account.</p>
+<p>The location of a file may come from a media package a user handed in. Signing a request for
+whatever location a key matches would let such a user have Opencast download a file protected by
+stream security on their behalf.</p>
+<p>If workflows need to download files from another server protected by stream security, serve those
+files from the configured download URL.</p>
+<p>In a cluster, a node which distributes a file gives it a location below its own download URL, and
+other nodes download it from there, for example to add a published event to the search index. This
+works without further configuration as long as the download URL is the default, ie <code>/static</code> on
+the node itself. If published files are served from another host, set
+<code>org.opencastproject.download.url</code> to the same value on all nodes, so that every node recognizes
+the location of these files.</p>
+<h3 id="workflow-starts-only-with-write-access">Workflow starts only with write Access</h3>
+<p>Starting a workflow on an existing event now requires write access to that event. Before, any user
+who was able to hand in a media package could start a workflow on it, whatever the event its
+identifier belongs to.</p>
+<p>The identifier of a media package can be chosen by whoever hands it in, for example when
+ingesting. Using the identifier of an existing event, a user holding an ingest role could have a
+workflow process and replace the event of someone else without being allowed to modify it.</p>
+<p>A workflow is started on an existing event only if the current user</p>
+<ul>
+<li>is a global administrator, or</li>
+<li>is an administrator or a capture agent of the organization the event belongs to, or</li>
+<li>is granted the <code>write</code> action by the access control list of the event.</li>
+</ul>
+<p>Media packages whose identifier does not belong to an existing event are not affected, so
+ingesting new recordings works as before, and so does ingesting the recording of a scheduled event
+by a capture agent.</p>
+<p>This applies wherever a workflow is started:</p>
+<ul>
+<li>Ingesting a media package under the identifier of an existing event. The ingest endpoints answer
+  with status 403.</li>
+<li>Starting a workflow through the External API (<code>POST /api/workflows</code>) or as a task in the admin
+  interface. Read access to the event used to be sufficient for this.</li>
+<li>The <code>start-workflow</code> workflow operation, which starts the workflow as the user of the workflow
+  it is part of.</li>
+</ul>
+<p>Users and integrations which start workflows on events they can read but not modify need to be
+granted the <code>write</code> action on these events.</p>
+<h3 id="ingest-service-blocked-networks">Ingest service blocked networks</h3>
+<p>The ingest service no longer fetches URLs which point at addresses that cannot be reached from the
+internet. This affects the URL-valued parameters of its endpoints: <code>mediaUri</code>,
+<code>episodeDCCatalogUri</code> and <code>seriesDCCatalogUri</code> of <code>addMediaPackage</code> as well as the <code>url</code>
+parameter of <code>addTrack</code>, <code>addPartialTrack</code>, <code>addCatalog</code> and <code>addAttachment</code>.</p>
+<p>These URLs are supplied by the requesting user and were fetched by Opencast without checking where
+they point, which allowed anyone holding an ingest role to make Opencast read from services on its
+own host or local networks, such as the search index or a cloud metadata service, and to store the
+response as a media package element.</p>
+<p>Opencast now resolves the host of such a URL and refuses the request if it resolves to an address in
+one of the blocked networks. The blocked networks are configurable through the new
+<code>org.opencastproject.security.fetch.blocked.networks</code> option in <code>etc/custom.properties</code> and
+default to the loopback, link local, private, unique local, carrier grade NAT, multicast and
+reserved ranges. A host is refused if any of its addresses is blocked, and Opencast connects to the
+addresses it has checked only, so that a host name cannot point somewhere else by the time the
+connection is made. Redirects are now followed by Opencast itself so that the target of every hop is
+checked as well, and the credentials configured through <code>org.opencastproject.download.source</code> are
+re-evaluated for every hop so that a redirect cannot divert them to another host. The catalog passed
+as <code>episodeDCCatalogUri</code> is now fetched once instead of twice.</p>
+<p>The same applies to the series catalogs and the series access control list of a media package passed
+to <code>ingest</code>: Opencast fetches them from the locations given in the media package to create or
+update the series, and these locations are now checked in the same way.</p>
+<p>Opencast's own hosts, which are the nodes registered in the service registry and the servers of the
+organizations, stay reachable regardless of these settings. A URL passed to the ingest endpoints is
+however fetched without the credentials of Opencast, like any other HTTP client would fetch it. A
+URL pointing at one of Opencast's own hosts hence works only for files which can be read there
+without logging in, such as published files which are not protected by stream security. Files of
+the working file repository or the asset manager can no longer be ingested by passing their URL.</p>
+<p>Deployments which ingest media from a server on a private network must add that network to the new
+<code>org.opencastproject.security.fetch.exempt.networks</code> option, or they will no longer be able to
+fetch from it. Setting the list of blocked networks to an empty value restores the previous
+behaviour of fetching from any reachable address.</p>
+<h3 id="workspace-blocked-networks">Workspace blocked networks</h3>
+<p>The workspace no longer downloads files from addresses that cannot be reached from the internet.
+The workspace is what fetches the files of a media package for the services working on them, from
+the locations the media package gives for its tracks, catalogs and attachments.</p>
+<p>A media package can be handed in by a user, for example as the <code>mediaPackage</code> parameter of the
+<code>ingest</code> endpoint, and may name any location for its elements. These were downloaded without
+checking where they point, which allowed anyone who can hand in a media package to make Opencast
+read from services on its own host or local networks during the workflow, and to have the response
+processed and stored like any other element.</p>
+<p>Opencast now resolves the host of such a location and refuses to download from it if it resolves to
+an address in one of the blocked networks. These are the networks the ingest service refuses to
+fetch from as well, configured through the <code>org.opencastproject.security.fetch.blocked.networks</code>
+option in <code>etc/custom.properties</code>, which defaults to the loopback, link local, private, unique
+local, carrier grade NAT, multicast and reserved ranges. A host is refused if any of its addresses
+is blocked, Opencast connects to the addresses it has checked only, and it follows redirects itself
+so that the target of every hop is checked as well. Only <code>http</code> and <code>https</code> locations are
+downloaded.</p>
+<p>Opencast's own hosts stay reachable regardless of these settings. For the workspace these are the
+nodes registered in the service registry, the servers of the organizations, the working file
+repository and the download server (<code>org.opencastproject.download.url</code>). Deployments whose media
+packages refer to files on another server on a private network must add that network to the
+<code>org.opencastproject.security.fetch.exempt.networks</code> option, or workflows will no longer be able
+to download those files. Setting the list of blocked networks to an empty value restores the
+previous behaviour of downloading from any reachable address.</p>
 <h2 id="opencast-211">Opencast 21.1</h2>
 <p>In addition to some bug fixes, this version contains fixes for a number of security issues, two of which are
 rated as critical. The fixes are listed in order of severity rating:</p>
