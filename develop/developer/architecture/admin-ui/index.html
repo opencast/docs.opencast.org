@@ -33,7 +33,9 @@
       var is_top_frame = false;
         
         var pageToc = [
-          {title: "In construction", url: "#_top", children: [
+          {title: "Admin UI", url: "#_top", children: [
+              {title: "Building and Serving the Frontend", url: "#building-and-serving-the-frontend" },
+              {title: "Talking to the Backend", url: "#talking-to-the-backend" },
           ]},
         ];
 
@@ -82,7 +84,44 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 
     
 
-    <h1 id="in-construction">In construction</h1>
+    <h1 id="admin-ui">Admin UI</h1>
+<p>The admin UI is Opencast's primary web interface for day-to-day administration: managing events, series, users,
+access control, and more. Unlike most of Opencast, it isn't a Java module at all — <code>modules/admin</code> is a git
+submodule pointing at the <a href="https://github.com/opencast/admin-interface">admin interface repository</a>, a separate,
+modern single-page application (React, Redux, built with Vite), developed and versioned independently of the rest
+of the codebase.</p>
+<p>This page covers how that frontend fits into an otherwise Java-and-OSGi system: how it gets built and served, and
+how it talks to the backend.</p>
+<h2 id="building-and-serving-the-frontend">Building and Serving the Frontend</h2>
+<p>This is how Opencast integrates the frontend into its own build, not how to work on the frontend itself: actually
+developing the admin UI happens in the <a href="https://github.com/opencast/admin-interface">admin interface repository</a>
+itself, not by rebuilding it through Maven for every change — see that repository's own documentation for how to
+run it against a separately-running backend.</p>
+<p>For building a full Opencast distribution, <code>modules/admin</code> still goes through the regular Maven build. The
+<code>frontend-maven-plugin</code> installs a pinned Node and npm version (<code>node.version</code> in the root <code>pom.xml</code>), then runs
+<code>npm ci</code> and <code>npm run build</code> during Maven's <code>generate-resources</code> phase, producing a static build directory.</p>
+<p>From there, nothing Opencast-specific happens in Java at all: the built assets are embedded directly into the
+<code>opencast-admin</code> OSGi bundle (<code>Include-Resource = /admin-ui=-build/</code>) and served through the OSGi HTTP Service —
+implemented in Opencast's case by OPS4J Pax Web, running on Jetty. <code>Http-Alias = /admin-ui</code> tells the HTTP service
+to serve this bundle's resources at <code>/admin-ui</code>, and <code>Http-Welcome = index.html</code> makes that path serve the SPA's
+entry point for any unmatched route, which is what lets client-side routing work. There is no custom Java code
+serving the frontend; it is entirely declarative bnd/manifest configuration.</p>
+<p>This is not a special case: the same <code>Http-Alias</code> pattern serves most of Opencast's other UIs the same way,
+including the editor (<code>/editor-ui</code>), the Paella player (<code>/paella8/ui</code>), the classic engage player (<code>/engage/ui</code>),
+Opencast Studio (<code>/studio</code>), and the REST API documentation (<code>/rest-docs</code>).</p>
+<h2 id="talking-to-the-backend">Talking to the Backend</h2>
+<p>Because the admin UI is served from the same Jetty instance as everything else, every API call it makes is
+same-origin: the frontend's HTTP client has an empty base URL in production (<code>axios.defaults.baseURL</code> is only
+overridden locally during development, to point at a separately-running backend), so requests simply go to
+whatever host and port <code>/admin-ui</code> itself was loaded from. This means the same session-cookie-based authentication
+Opencast uses everywhere else works for the admin UI without any extra token handling.</p>
+<p>Almost everything the frontend calls lives in <code>modules/admin-service</code>, consistently namespaced under <code>/admin-ng/</code>
+— events, series, jobs, access control, users, groups, themes, statistics, and more, for example <code>/admin-ng/series</code>
+or <code>/admin-ng/acl</code>. Calling another service's own endpoint directly is very much the exception rather than the
+rule: it happens only for a handful of things that are not admin-UI-specific functionality at all, such as
+<code>/info/me.json</code> for the current user's identity, <code>/services/health.json</code> for service health, and
+<code>/sysinfo/bundles/version</code> for the running version — general-purpose endpoints that exist independently of the
+admin UI and would make little sense duplicated under <code>/admin-ng/</code>.</p>
 
   <br>
     
