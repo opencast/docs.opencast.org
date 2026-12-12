@@ -1,15 +1,41 @@
-commit f9613376634242ba64a9cbcf99cbbe2dbdbed67e
+commit 1d09661835dc495ea1a69b10c2680e54d194b473
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 12 12:45:06 2026 +0100
+Date:   Sat Dec 12 13:23:16 2026 +0100
 
-    Write the admin UI architecture page (#8093)
+    Ignore cover art when inspecting media (#8156)
     
-    General overview of the admin architecture in the *backend*, so build
-    process and API stuff. Does not cover frontend stuff.
+    Fixes #3694
+    
+    Cover art in audio and video files can be stored as an extra stream that
+    ffprobe reports as codec_type "video", flagged with
+    disposition.attached_pic. The inspection treated it like any other video
+    stream, so an MP3 with a cover image got a video stream and was handled
+    as video by later workflow operations.
+    
+    Skip streams flagged as attached pictures when analyzing a file, so they
+    no longer show up as video streams of the track.
+    
+    Before:
+    <img width="1230" height="855" alt="Bildschirmfoto vom 2026-10-27
+    15-34-44"
+    src="https://github.com/user-attachments/assets/3dcfe283-369a-42e3-bccd-bd928304d4d1"
+    />
+    After:
+    <img width="1230" height="817" alt="Bildschirmfoto vom 2026-10-27
+    15-35-02"
+    src="https://github.com/user-attachments/assets/fc7e93c1-4f95-43df-b354-2532a3369f23"
+    />
+    
+    
+    
+    ### How to test this patch
+    
+    Can you use the attached file for testing (though it won't pass a
+    typical workflow) or generate your own.
     
     ### AI Usage
     
-    Written by Claude Sonnet 5.
+    Generated with Claude Sonnet 5.
     
     ### Your pull request should…
     
