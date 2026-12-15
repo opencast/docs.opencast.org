@@ -1,59 +1,60 @@
-commit 1d09661835dc495ea1a69b10c2680e54d194b473
-Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 12 13:23:16 2026 +0100
+commit 532d79bf198eb433cd2a7cbfb50359619dc9bd5a
+Author: Arne Wilken <Arnei@users.noreply.github.com>
+Date:   Tue Dec 15 17:13:15 2026 +0100
 
-    Ignore cover art when inspecting media (#8156)
+    Replace deprecated CloseableHttpClient.execute calls (#8352)
     
-    Fixes #3694
+    HttpClient 5 deprecates the execute methods returning a response which
+    the caller then has to consume and close on every code path. Switch all
+    remaining uses to the response handler variants, which release the
+    connection automatically once the handler returns.
     
-    Cover art in audio and video files can be stored as an extra stream that
-    ffprobe reports as codec_type "video", flagged with
-    disposition.attached_pic. The inspection treated it like any other video
-    stream, so an MP3 with a cover image got a video stream and was handled
-    as video by later workflow operations.
+    Where the response is processed by service-specific code throwing
+    checked exceptions, the handler only reads status code and body into a
+    small record and the existing logic works on that. Bodies which are
+    streamed (Amberscript transcripts, ingest downloads using separate
+    credentials) are now copied inside the handler.
     
-    Skip streams flagged as attached pictures when analyzing a file, so they
-    no longer show up as video streams of the track.
+    Tests mocking CloseableHttpClient now pass the mocked response to the
+    response handler instead of returning it from execute. The Google Speech
+    token refresh test relied on a mocked response without entity making the
+    refresh fail with an unexpected exception. It now checks the exception
+    actually thrown for a 404 response.
     
-    Before:
-    <img width="1230" height="855" alt="Bildschirmfoto vom 2026-10-27
-    15-34-44"
-    src="https://github.com/user-attachments/assets/3dcfe283-369a-42e3-bccd-bd928304d4d1"
-    />
-    After:
-    <img width="1230" height="817" alt="Bildschirmfoto vom 2026-10-27
-    15-35-02"
-    src="https://github.com/user-attachments/assets/fc7e93c1-4f95-43df-b354-2532a3369f23"
-    />
-    
-    
+    Fixes #8330
     
     ### How to test this patch
     
-    Can you use the attached file for testing (though it won't pass a
-    typical workflow) or generate your own.
+    Test the components.For example, test ingest by making it download media
+    for ingestion:
+    ```sh
+    ❯ curl -i -u admin:opencast http://127.0.0.1:8080/ingest/addMediaPackage/fast \
+      -F 'flavor=presenter/source' \
+      -F 'mediaUri=https://invalid.example.com/video.mp4'  \
+      -F title=Test
+    ```
     
     ### AI Usage
     
-    Generated with Claude Sonnet 5.
+    Used Claude Opus 5.5
     
     ### Your pull request should…
     
-    * [ ] have a concise title
-    * [ ] [close an accompanying
+    * [x] have a concise title
+    * [x] [close an accompanying
     issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
     if one exists
-    * [ ] [be against the correct
+    * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [ ] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
-    * [ ] have a clean commit history
-    * [ ] does not incorrectly update the submodules
-    * [ ] [have proper commit messages (title and body) for all
+    * [x] include migration scripts and documentation, if appropriate
+    * [x] pass automated tests
+    * [x] have a clean commit history
+    * [x] does not incorrectly update the submodules
+    * [x] [have proper commit messages (title and body) for all
     commits](https://medium.com/@steveamaza/e028865e5791)
-    * [ ] explain why it needs to be merged into the legacy branch, if it is
+    * [x] explain why it needs to be merged into the legacy branch, if it is
     targeting the legacy branch
-    * [ ] include a [release
+    * [x] include a [release
     note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
     if a feature, or supports a feature (ie, backend part of a frontend
     feature)
