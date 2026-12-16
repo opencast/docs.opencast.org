@@ -1,27 +1,53 @@
-commit c7524f02bbb5f11050cbf7a55759ff24da9c87c6
+commit bb5df1e9521cf3ff8be79d1c107df53a63f15995
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Wed Dec 16 09:15:04 2026 +0100
+Date:   Wed Dec 16 09:15:47 2026 +0100
 
-    Send internal headers only to Opencast nodes (#8428)
+    Validate the ACL passed to addMediaPackage (#8429)
     
-    TrustedHttpClientImpl added the current job header and the organization
-    header to every request, including requests to external hosts such as an
-    ingest mediaUri. Both headers only have a meaning between Opencast
-    nodes.
+    The acl field of /ingest/addMediaPackage was not validated. Anything the
+    ACL parser could not handle was stored verbatim as episode XACML, which
+    Opencast later failed to read, silently falling back to the series ACL.
+    XACML did not work either: the XML parser unmarshalled any root element
+    into an empty ACL, so XACML policies became admin-only ACLs.
     
-    Set them, like the user header, only for hosts in the host cache. Hosts
-    outside the cache get no digest credentials, so the receiving filters
-    could not use the headers anyway.
+    The endpoint now accepts only the documented Opencast JSON and XML
+    formats and returns 400 Bad Request with a description of the problem
+    otherwise. AccessControlParser.parseAclStrict accepts nothing but the
+    documented structure: no unknown or repeated keys or elements, non-blank
+    role and action without surrounding whitespace, and a boolean allow.
+    Empty ACLs have to be stated explicitly. An empty acl field is still
+    ignored, like any other empty field.
     
-    Fixes #8425
+    XACML is no longer accepted in the acl field. It never worked, and
+    accepting it safely would require a strict XACML parser. The parsed ACL
+    is serialized to XACML after all fields are read, so the stored policy
+    refers to the final media package identifier. Only one acl field is
+    allowed. Bad request responses of the ingest REST service are now sent
+    as text/plain.
+    
+    parseAcl stays tolerant since it reads ACLs Opencast stored itself,
+    which may contain entries with null values. It now only rejects XML with
+    a foreign root element and JSON with wrong types instead of throwing a
+    ClassCastException.
+    
+    Fixes #8427
     
     ### How to test this patch
     
-    Run a workflow on a multi-node cluster.
+    Ingest something with a broken ACL:
+    
+    ```
+    curl -u admin:opencast http://localhost:8080/ingest/addMediaPackage/fast \
+      -F 'flavor=presenter/source' \
+      -F mediaUri=https://radosgw.public.os.wwu.de/opencast-test-media/goat.mp4 \
+      -F title=Test \
+      -F identifier=acltest \
+      -F 'acl=[{"allow":true,"action":"read","role":"ROLE_SOME_ROLE"}]'
+    ```
     
     ### AI Usage
     
-    Used Claude Opus 5.5
+    Used Claude Opus 5.5 and Claude Fable 5.2
     
     ### Your pull request should…
     
