@@ -1,37 +1,45 @@
-commit 9f3aea2e9c109fac24991dad1502f87730b284a5
-Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Thu Dec 10 23:16:51 2026 +0100
+commit c7524f02bbb5f11050cbf7a55759ff24da9c87c6
+Author: Arne Wilken <Arnei@users.noreply.github.com>
+Date:   Wed Dec 16 09:15:04 2026 +0100
 
-    Fix Engage UI login on presentation nodes (#8484)
+    Send internal headers only to Opencast nodes (#8428)
     
-    Closes #8478.
+    TrustedHttpClientImpl added the current job header and the organization
+    header to every request, including requests to external hosts such as an
+    ingest mediaUri. Both headers only have a meaning between Opencast
+    nodes.
     
-    The Engage UI can report a failed administrator login on a presentation
-    node even when authentication succeeds. The normal successful-login
-    redirect points to the admin UI, which is unavailable on that node.
+    Set them, like the user header, only for hosts in the host cache. Hosts
+    outside the cache get no digest credentials, so the receiving filters
+    could not use the headers anyway.
     
-    Engage requests the existing JSON login response and uses the returned
-    roles to determine the displayed login state. The login callback and
-    page initialization share the same check, including the organization's
-    configured anonymous role.
+    Fixes #8425
     
-    The local follow-up for maintainer review changes the Engage login POST
-    to send `remember-me`, matching `login.html` and the Spring Security
-    service configured to issue the `oc-remember-me` cookie. The value
-    follows the checkbox state, which is checked by default.
+    ### How to test this patch
     
-    ### Testing
+    Run a workflow on a multi-node cluster.
     
-    - All 20 JavaScript regression tests passed. They run the Engage module
-    through its page startup and login dialog with stubbed UI and network
-    responses. The tests cover both checkbox states, the JSON request and
-    role handling, and the UI response to a simulated network failure.
-    - ESLint and focused Maven tests passed in both the `frontend` and
-    `frontend-no-prebuilt` profiles. Each Maven run selected
-    `PlayerRedirectTest` (six Java tests) and ran the JavaScript tests and
-    ESLint.
-    - A separate Engage UI Maven validation passed with zero Checkstyle
-    violations.
-    - The full Maven suite, real-browser login, and deployment testing were
-    outside these runs. The JavaScript tests do not verify rejected
-    credentials, real redirects, cookie issuance, or session persistence.
+    ### AI Usage
+    
+    Used Claude Opus 5.5
+    
+    ### Your pull request should…
+    
+    * [x] have a concise title
+    * [x] [close an accompanying
+    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
+    if one exists
+    * [x] [be against the correct
+    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
+    * [x] include migration scripts and documentation, if appropriate
+    * [x] pass automated tests
+    * [x] have a clean commit history
+    * [x] does not incorrectly update the submodules
+    * [x] [have proper commit messages (title and body) for all
+    commits](https://medium.com/@steveamaza/e028865e5791)
+    * [x] explain why it needs to be merged into the legacy branch, if it is
+    targeting the legacy branch
+    * [x] include a [release
+    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
+    if a feature, or supports a feature (ie, backend part of a frontend
+    feature)
