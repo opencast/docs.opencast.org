@@ -1,38 +1,51 @@
-commit 532d79bf198eb433cd2a7cbfb50359619dc9bd5a
+commit eb38e0e36789768b658ca32c4b690f4b37909c45
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Tue Dec 15 17:13:15 2026 +0100
+Date:   Wed Dec 16 09:08:10 2026 +0100
 
-    Replace deprecated CloseableHttpClient.execute calls (#8352)
+    Log rejected DublinCore catalogs on ingest with context (#8350)
     
-    HttpClient 5 deprecates the execute methods returning a response which
-    the caller then has to consume and close on every code path. Switch all
-    remaining uses to the response handler variants, which release the
-    connection automatically once the handler returns.
+    Invalid DublinCore catalogs sent to `/ingest/addDCCatalog` were rejected
+    with a 400 response, but the only thing
+    logged was a generic parser warning like:
     
-    Where the response is processed by service-specific code throwing
-    checked exceptions, the handler only reads status code and body into a
-    small record and the existing logic works on that. Bodies which are
-    streamed (Amberscript transcripts, ingest downloads using separate
-    credentials) are now copied inside the handler.
+    Fatal error parsing DublinCore catalog: Content is not allowed in
+    prolog.
     
-    Tests mocking CloseableHttpClient now pass the mocked response to the
-    response handler instead of returning it from execute. The Google Speech
-    token refresh test relied on a mocked response without entity making the
-    refresh fail with an unexpected exception. It now checks the exception
-    actually thrown for a 404 response.
+    That line has no endpoint, media package or flavor, which makes failed
+    ingests impossible to trace.
     
-    Fixes #8330
+    This pull request:
     
-    ### How to test this patch
+    - Logs every rejection in `addDCCatalog` (invalid flavor, unparseable or
+    invalid media package, invalid catalog)
+    as a warning with the flavor, the media package identifier and the
+    reason.
+    - Lowers the logging in the SAX error handler of `DublinCoreXmlFormat`
+    to debug level. The parser has no context,
+    and fatal errors are rethrown anyway, so the caller is the right place
+    to report them.
+    - Makes `DublinCoreXmlFormat.readOpt()` log failures (with stack trace)
+    at debug level, since it swallows the
+      exception and would otherwise hide them completely now.
+    - Adds a test for rejecting a non-XML catalog.
     
-    Test the components.For example, test ingest by making it download media
-    for ingestion:
-    ```sh
-    ❯ curl -i -u admin:opencast http://127.0.0.1:8080/ingest/addMediaPackage/fast \
-      -F 'flavor=presenter/source' \
-      -F 'mediaUri=https://invalid.example.com/video.mp4'  \
-      -F title=Test
-    ```
+    Fixes #8324
+    
+    ### How to test
+    
+    Send an invalid catalog and check `opencast.log`:
+    
+    curl -u admin:opencast http://localhost:8080/ingest/createMediaPackage >
+    mp.xml
+        curl -u admin:opencast http://localhost:8080/ingest/addDCCatalog \
+          --form-string "mediaPackage=$(cat mp.xml)" \
+          --form-string 'dublinCore=not xml'
+    
+    The request returns 400, and the log should contain a single line like:
+    
+    Rejected DublinCore catalog (flavor dublincore/episode) for media
+    package <id>: SAXParseException: Content is not allowed in prolog.
+    
     
     ### AI Usage
     
@@ -47,7 +60,7 @@ Date:   Tue Dec 15 17:13:15 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [x] pass automated tests
+    * [ ] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
