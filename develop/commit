@@ -1,24 +1,26 @@
-commit f064998a0011f9e3064a930228079324d7150a50
+commit c3051d0d15cbab36505097c507398b3063ed303f
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Thu Dec 17 14:17:50 2026 +0100
+Date:   Thu Dec 17 14:31:34 2026 +0100
 
-    Use the configured FFmpeg binary in all services (#8467)
+    Remove unused remote service modules (#8505)
     
-    Services read the FFmpeg and FFprobe paths from custom.properties each
-    with their own copy of the configuration keys and slightly different
-    handling of empty values. The video grid service did not read the
-    configuration at all and always ran ffmpeg from the system path.
+    The modules caption-remote, oaipmh-remote and statistics-service-remote
+    are not part of any Karaf feature and have therefore never been shipped
+    in any distribution. Every feature that uses CaptionService,
+    OaiPmhServerInfo or StatisticsService also contains the real
+    implementation, so there is no node type that would need the remote
+    proxies.
     
-    This adds FFmpegUtil to look up the configured binaries in one place and
-    uses it in all services running FFmpeg or FFprobe. Empty values now
-    always fall back to the default, and the silence detection no longer
-    rejects binaries given by name only.
+    The code also shows that it has never been used: the caption remote
+    passes the response body to DocumentBuilder.parse(String), which treats
+    it as a URI, and the statistics remote always throws in writeDuration()
+    and registers itself as an empty JAX-RS resource on /statistics.
     
-    Fixes #8463
+    Fixes #8504
     
     ### How to test this patch
     
-    Run operations that require FFmpeg.
+    You can't really test what was never in any Opencast distribution.
     
     ### AI Usage
     
@@ -33,7 +35,7 @@ Date:   Thu Dec 17 14:17:50 2026 +0100
     * [x] [be against the correct
     branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
     * [x] include migration scripts and documentation, if appropriate
-    * [x] pass automated tests
+    * [ ] pass automated tests
     * [x] have a clean commit history
     * [x] does not incorrectly update the submodules
     * [x] [have proper commit messages (title and body) for all
