@@ -1,5 +1,44 @@
-commit eb6168d57120cb71fb58e0595abe1954173e393a
-Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Thu Dec 17 00:19:07 2026 +0100
+commit f9c8f1f4f810f5da2f0fa8c6dfd85ce6f65350f4
+Author: Arne Wilken <Arnei@users.noreply.github.com>
+Date:   Thu Dec 17 13:57:43 2026 +0100
 
-    Merge r/21.x into develop
+    Clean up multi-node test setup script (#8460)
+    
+    The dispatch.interval settings no longer had any effect: the option
+    moved to JobDispatcher.cfg, and with the automatic dispatcher election
+    there is no need to configure a single dispatch node anymore. Since sed
+    does not fail if nothing matches, this went unnoticed.
+    
+    To catch such cases in the future, all configuration changes now go
+    through a set_option helper which makes the change and verifies that it
+    actually took effect. The per-node configuration is bundled in a single
+    function, which makes the script considerably shorter.
+    
+    ### How to test this patch
+    
+    Check that the CI tests don't fail.
+    
+    ### AI Usage
+    
+    Used Claude Opus 5.5
+    
+    ### Your pull request should…
+    
+    * [x] have a concise title
+    * [x] [close an accompanying
+    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
+    if one exists
+    * [x] [be against the correct
+    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
+    * [x] include migration scripts and documentation, if appropriate
+    * [x] pass automated tests
+    * [x] have a clean commit history
+    * [x] does not incorrectly update the submodules
+    * [x] [have proper commit messages (title and body) for all
+    commits](https://medium.com/@steveamaza/e028865e5791)
+    * [x] explain why it needs to be merged into the legacy branch, if it is
+    targeting the legacy branch
+    * [x] include a [release
+    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
+    if a feature, or supports a feature (ie, backend part of a frontend
+    feature)
