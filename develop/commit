@@ -1,22 +1,24 @@
-commit f9c8f1f4f810f5da2f0fa8c6dfd85ce6f65350f4
+commit f064998a0011f9e3064a930228079324d7150a50
 Author: Arne Wilken <Arnei@users.noreply.github.com>
-Date:   Thu Dec 17 13:57:43 2026 +0100
+Date:   Thu Dec 17 14:17:50 2026 +0100
 
-    Clean up multi-node test setup script (#8460)
+    Use the configured FFmpeg binary in all services (#8467)
     
-    The dispatch.interval settings no longer had any effect: the option
-    moved to JobDispatcher.cfg, and with the automatic dispatcher election
-    there is no need to configure a single dispatch node anymore. Since sed
-    does not fail if nothing matches, this went unnoticed.
+    Services read the FFmpeg and FFprobe paths from custom.properties each
+    with their own copy of the configuration keys and slightly different
+    handling of empty values. The video grid service did not read the
+    configuration at all and always ran ffmpeg from the system path.
     
-    To catch such cases in the future, all configuration changes now go
-    through a set_option helper which makes the change and verifies that it
-    actually took effect. The per-node configuration is bundled in a single
-    function, which makes the script considerably shorter.
+    This adds FFmpegUtil to look up the configured binaries in one place and
+    uses it in all services running FFmpeg or FFprobe. Empty values now
+    always fall back to the default, and the silence detection no longer
+    rejects binaries given by name only.
+    
+    Fixes #8463
     
     ### How to test this patch
     
-    Check that the CI tests don't fail.
+    Run operations that require FFmpeg.
     
     ### AI Usage
     
