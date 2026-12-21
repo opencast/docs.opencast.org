@@ -1,44 +1,29 @@
-commit f94200ee7bf4aa7936c078ed34f4ff9b7b7b3458
+commit 94c719764be100008be7e8075357fcd283f3e260
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sun Dec 20 16:07:02 2026 +0100
+Date:   Sat Dec 12 11:11:41 2026 +0100
 
-    Fix NullPointerException when scheduling recurring events through the remote scheduler service (#8268)
+    Move from commons-fileupload 1.x to commons-fileupload2-javax
     
-    Fixes #7880.
+    Closes #8500.
     
-    SchedulerServiceRemoteImpl.addMultipleEvents returned null on success
-    instead of the Map<String, Period> its interface promises, so the only
-    caller (IndexServiceImpl) threw an NPE on scheduled.keySet() right after
-    the events had already been created. The REST endpoint behind it, POST
-    /recordings/multiple, also returned no response body to parse.
+    Commons FileUpload 1.x supports only javax.servlet and will not get a
+    Jakarta version. FileUpload 2 has one adapter per servlet API with the
+    same interface, so switching to the javax adapter now leaves only the
+    artifact and the adapter class to change in the Jakarta migration.
     
-    Fix both halves: the endpoint now returns a JSON array of the newly
-    created events (id, start, end) in its 201 response, and the remote
-    proxy parses that into the real Map the interface documents, matching
-    SchedulerServiceImpl's local behaviour. Local (same-node) calls were not
-    affected.
+    The upload code moves from ServletFileUpload, FileItemIterator and
+    FileItemStream to JavaxServletDiskFileUpload, FileItemInputIterator and
+    FileItemInput. Streams.asString is replaced by IOUtils.toString with an
+    explicit UTF-8, which is the default charset on Java 21 anyway.
     
-    ### AI Usage
+    In FileUpload 2, FileUploadException extends IOException. Every catch
+    clause handled both exceptions the same way, so FileUploadException is
+    dropped from them and the HTTP status codes stay the same.
     
-    Created with Claude Sonnet 5.
+    The test mocks of HttpServletRequest lived in the package
+    org.apache.commons.fileupload; they move to the packages of their
+    tests.
     
-    ### Your pull request should…
-    
-    * [ ] have a concise title
-    * [ ] [close an accompanying
-    issue](https://docs.opencast.org/develop/developer/#participate/development-process/#automatically-closing-issues-when-a-pr-is-merged)
-    if one exists
-    * [ ] [be against the correct
-    branch](https://docs.opencast.org/develop/developer/development-process#acceptance-criteria-for-patches-in-different-versions)
-    * [ ] include migration scripts and documentation, if appropriate
-    * [ ] pass automated tests
-    * [ ] have a clean commit history
-    * [ ] does not incorrectly update the submodules
-    * [ ] [have proper commit messages (title and body) for all
-    commits](https://medium.com/@steveamaza/e028865e5791)
-    * [ ] explain why it needs to be merged into the legacy branch, if it is
-    targeting the legacy branch
-    * [ ] include a [release
-    note](https://docs.opencast.org/develop/developer/#participate/development-process/#release-notes)
-    if a feature, or supports a feature (ie, backend part of a frontend
-    feature)
+    FileUpload 2 is only available as milestone 2.0.0-M5. Its default
+    limits match those of 1.6.0: no limit on request size, file size or
+    file count, and 512 bytes for part headers.
