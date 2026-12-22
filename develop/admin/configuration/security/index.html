@@ -38,6 +38,7 @@
               {title: "Configure Access", url: "#configure-access" },
               {title: "Authentication Provider", url: "#authentication-provider" },
               {title: "User and Role Providers", url: "#user-and-role-providers" },
+              {title: "Limit Logins to Networks", url: "#limit-logins-to-networks" },
               {title: "Further Authentication Configuration", url: "#further-authentication-configuration" },
           ]},
         ];
@@ -133,6 +134,57 @@ Four user providers are available by default:</p>
 <p>The set of user and role providers can be configured. If you do not want to keep users and passwords in Opencast's
 database, you can replace the JpaUserAndRoleProvider with the LdapUserProvider by replacing the
 userdirectory-jpa jar with the userdirectory-ldap jar.</p>
+<h2 id="limit-logins-to-networks">Limit Logins to Networks</h2>
+<p>Logging in to Opencast can be limited to certain networks, separately for each of these login mechanisms:</p>
+<ul>
+<li>HTTP Basic authentication</li>
+<li>HTTP Digest authentication</li>
+<li>the login form</li>
+<li>the remember-me cookie, which logs users in again once their session has expired</li>
+</ul>
+<p>By default, none of them is limited and all mechanisms can be used from all networks.</p>
+<p>The networks are configured per tenant in <code>etc/security/&lt;tenant_identifier&gt;.xml</code>. Each setting takes a comma separated
+list of IP addresses and CIDR ranges, which may be IPv4 or IPv6. The settings for Basic authentication, Digest
+authentication and the login form belong to the <code>authenticationNetworkFilter</code>:</p>
+<pre><code>&lt;bean id="authenticationNetworkFilter" class="org.opencastproject.kernel.security.AuthenticationNetworkFilter"&gt;
+  &lt;property name="basicNetworks" value="10.0.0.0/8, 2001:db8::/32" /&gt;
+  &lt;property name="digestNetworks" value="10.0.0.0/8, 2001:db8::/32" /&gt;
+  &lt;property name="formNetworks" value="10.0.0.0/8, 2001:db8::/32" /&gt;
+&lt;/bean&gt;
+</code></pre>
+<p>The setting for the remember-me cookie belongs to the <code>rememberMeServices</code>:</p>
+<pre><code>&lt;bean id="rememberMeServices" class="org.opencastproject.kernel.security.SystemTokenBasedRememberMeService"&gt;
+  …
+  &lt;property name="networks" value="10.0.0.0/8, 2001:db8::/32" /&gt;
+&lt;/bean&gt;
+</code></pre>
+<p>Leaving a setting out or setting it to an empty value allows the mechanism from all networks. An entry which is not an
+IP address or CIDR range is treated as an error: Opencast then refuses to load the security configuration of that
+tenant and rejects all requests to it until the configuration is fixed.</p>
+<p>A login attempt using Basic authentication, Digest authentication or the login form from an address outside of the
+configured networks is rejected with a <code>403 Forbidden</code> response and logged. This also applies to requests which
+carry a valid session but still send an <code>Authorization</code> header using Basic or Digest authentication. A remember-me
+cookie sent from outside of the configured networks is ignored. It is not deleted, so that it works again once the
+user is back in one of the networks.</p>
+<p>Things to be aware of:</p>
+<ul>
+<li><strong>Digest authentication is used by Opencast itself.</strong> The nodes of a cluster talk to each other using Digest
+  authentication, and so do capture agents. The list of networks for Digest authentication needs to contain all
+  Opencast nodes and all capture agents. Otherwise, the cluster stops working.</li>
+<li><strong>Opencast needs to know the real client address.</strong> If Opencast is running behind a reverse proxy, the
+  <a href="../trusted-proxies/">trusted proxies</a> need to be configured correctly. If the proxy is not trusted, all requests
+  appear to come from the proxy itself. If hosts other than your proxies are trusted, clients can pretend to be in any
+  network. Note that the default list of trusted proxies contains all private address ranges. Clients with an address
+  from these ranges are then taken for proxies as well and Opencast sees the address of your actual proxy instead of
+  theirs. If you want to allow or lock out such networks, limit the trusted proxies to the addresses of your proxies.</li>
+<li><strong>Sessions are not limited.</strong> This is about logging in only. Once a user has logged in from an allowed network, the
+  session continues to work from everywhere until it expires.</li>
+<li><strong>Other login mechanisms are not limited.</strong> This includes CAS, Shibboleth, JWT and LTI.</li>
+<li><strong>Custom security configurations need to be updated.</strong> If you are using your own copy of the security
+  configuration, add the <code>authenticationNetworkFilter</code> bean and the <code>&lt;sec:custom-filter after="LOGOUT_FILTER"
+  ref="authenticationNetworkFilter" /&gt;</code> line from the <code>mh_default_org.xml</code> shipped with Opencast before using these
+  settings. The setting for the remember-me cookie works without this.</li>
+</ul>
 <h2 id="further-authentication-configuration">Further Authentication Configuration</h2>
 <ul>
 <li><a href="../security.cas/">Configure Central Authentication Service (CAS)</a></li>
