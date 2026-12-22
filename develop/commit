@@ -1,29 +1,9 @@
-commit 94c719764be100008be7e8075357fcd283f3e260
-Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Sat Dec 12 11:11:41 2026 +0100
+commit c31b789ddd4f071e14273b91db75d5185f7391db
+Author: Greg Logan <gregorydlogan@gmail.com>
+Date:   Mon Dec 21 16:41:36 2026 -0600
 
-    Move from commons-fileupload 1.x to commons-fileupload2-javax
+    Merge branch 'rest-docs-without-jquery' of lkiesow/opencast into develop
     
-    Closes #8500.
+    Pull request #7952
     
-    Commons FileUpload 1.x supports only javax.servlet and will not get a
-    Jakarta version. FileUpload 2 has one adapter per servlet API with the
-    same interface, so switching to the javax adapter now leaves only the
-    artifact and the adapter class to change in the Jakarta migration.
-    
-    The upload code moves from ServletFileUpload, FileItemIterator and
-    FileItemStream to JavaxServletDiskFileUpload, FileItemInputIterator and
-    FileItemInput. Streams.asString is replaced by IOUtils.toString with an
-    explicit UTF-8, which is the default charset on Java 21 anyway.
-    
-    In FileUpload 2, FileUploadException extends IOException. Every catch
-    clause handled both exceptions the same way, so FileUploadException is
-    dropped from them and the HTTP status codes stay the same.
-    
-    The test mocks of HttpServletRequest lived in the package
-    org.apache.commons.fileupload; they move to the packages of their
-    tests.
-    
-    FileUpload 2 is only available as milestone 2.0.0-M5. Its default
-    limits match those of 1.6.0: no limit on request size, file size or
-    file count, and 512 bytes for part headers.
+      Rewrite the REST documentation UI without jQuery
