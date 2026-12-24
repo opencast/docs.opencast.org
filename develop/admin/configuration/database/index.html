@@ -210,6 +210,10 @@ Trying to generate the schema automatically will most likely fail.</p>
 <p>If you want to use OAI-PMH, you must create the necessary table manually.</p>
 <p>Use the following code to generate the OAI-PMH database table on MariaDB.
 PostgreSQL is not yet supported.</p>
+<p>Note that the table intentionally uses <code>CHARSET=utf8</code> rather than the <code>utf8mb4</code> used elsewhere in this guide: on
+older MariaDB defaults (<code>innodb_default_row_format=compact</code>), <code>utf8mb4</code>'s larger per-character size pushes the
+combined primary key (<code>mp_id</code> + <code>repo_id</code> + <code>organization</code>) past InnoDB's key-prefix limit, failing with
+<code>ERROR 1071: Specified key was too long</code> (see <a href="https://github.com/opencast/opencast/issues/2352">#2352</a>).</p>
 <pre><code class="language-sql">CREATE TABLE oc_oaipmh (
   mp_id VARCHAR(128) NOT NULL,
   organization VARCHAR(128) NOT NULL,
@@ -217,7 +221,7 @@ PostgreSQL is not yet supported.</p>
   series_id VARCHAR(128),
   deleted tinyint(1) DEFAULT '0',
   modification_date DATETIME DEFAULT NULL,
-  mediapackage_xml TEXT(65535) NOT NULL,
+  mediapackage_xml LONGTEXT NOT NULL,
   PRIMARY KEY (mp_id, repo_id, organization),
   CONSTRAINT UNQ_oc_oaipmh UNIQUE (modification_date)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;

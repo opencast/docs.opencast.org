@@ -35,6 +35,7 @@
         var pageToc = [
           {title: "Upgrading Opencast from 21.x to 22.x", url: "#_top", children: [
               {title: "Dropped Support for Enterprise Linux 8", url: "#dropped-support-for-enterprise-linux-8" },
+              {title: "Workflows Must Set retry-strategy and max-attempts Together", url: "#workflows-must-set-retry-strategy-and-max-attempts-together" },
               {title: "Configuration Changes", url: "#configuration-changes" },
           ]},
         ];
@@ -95,6 +96,19 @@ In case you need to upgrade older versions of Opencast, please refer to the docu
 <p>There are no Opencast 22 RPM packages for Enterprise Linux 8 (RHEL, Rocky Linux, AlmaLinux, … 8). If you run Opencast
 from RPM packages on Enterprise Linux 8, upgrade your operating system to Enterprise Linux 9 or 10 before upgrading to
 Opencast 22.</p>
+<h2 id="workflows-must-set-retry-strategy-and-max-attempts-together">Workflows Must Set retry-strategy and max-attempts Together</h2>
+<p>Opencast no longer installs a workflow definition with an operation that sets only one of <code>retry-strategy</code> and
+<code>max-attempts</code>. An operation has to set both, with a <code>retry-strategy</code> of <code>retry</code> or <code>hold</code> and <code>max-attempts</code> of <code>2</code>
+or more, or neither. A rejected workflow is missing after the upgrade, and ingests asking for it fall back to the
+default workflow. Opencast logs an error for every rejected workflow, naming the operation.</p>
+<p>Check your custom workflows in <code>etc/workflows/</code> before upgrading. For each operation that sets only one of the two
+options, either add the missing one or remove the one that is there:</p>
+<ul>
+<li><code>max-attempts</code> without <code>retry-strategy</code>: this was never retried before. Add <code>retry-strategy: retry</code> to have the
+  operation retried, or remove <code>max-attempts</code> to keep the old behavior.</li>
+<li><code>retry-strategy: retry</code> or <code>hold</code> without <code>max-attempts</code>: this was attempted twice before. Add <code>max-attempts: 2</code> to
+  keep the old behavior.</li>
+</ul>
 <h2 id="configuration-changes">Configuration Changes</h2>
 <ul>
 <li>The External API (API version 1.13.0 and newer) now returns at most 100 events from <code>/api/events</code> if the request does

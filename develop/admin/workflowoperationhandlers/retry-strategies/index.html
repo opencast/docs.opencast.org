@@ -101,7 +101,7 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 </tr>
 <tr>
 <td><strong>retry</strong></td>
-<td>If the operation fails, it will be re-tried until the number of attempts reaches max-attempts, which defaults to 2.</td>
+<td>If the operation fails, it will be re-tried until the number of attempts reaches max-attempts.</td>
 </tr>
 <tr>
 <td><strong>hold</strong></td>
@@ -110,9 +110,11 @@ if (is_top_frame) { $('body').addClass('wm-top-page'); }
 </tbody>
 </table>
 <h2 id="max-attempts">max-attempts</h2>
-<p><code>max-attempts</code> limits how often an operation is attempted. It only takes effect together with a
-<code>retry-strategy</code> of <code>retry</code> or <code>hold</code>: with the default strategy <code>none</code> a failed operation is never
-retried, so setting <code>max-attempts</code> on its own has no effect and is logged as a warning.</p>
+<p><code>max-attempts</code> limits how often an operation is attempted. It defaults to <code>1</code>.</p>
+<p><code>retry-strategy</code> and <code>max-attempts</code> belong together. Set either both, with a <code>retry-strategy</code> of <code>retry</code> or
+<code>hold</code> and <code>max-attempts</code> of <code>2</code> or more, or neither. A workflow definition with an operation that sets only one
+of them, for example <code>max-attempts: 3</code> without a <code>retry-strategy</code>, or <code>retry-strategy: retry</code> without
+<code>max-attempts</code>, is rejected. Opencast logs an error and does not install that workflow.</p>
 <p><strong>Example 1</strong>: No retry</p>
 <p>If the operation1 fails, the workflow will fail because fail-on-error="true".</p>
 <pre><code class="language-yaml">  - id: operation1
