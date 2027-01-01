@@ -1,84 +1,293 @@
-commit 5f83e69b05e991e610db9f2a2be87f8f93850491
+commit f84fc1f87c3b377f264a2fb6a2fb6634d44912bd
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Fri Jan 1 15:59:25 2027 +0100
+Date:   Fri Jan 1 17:46:13 2027 +0100
 
-    Bump tools.jackson.core:jackson-core from 3.2.3 to 3.3.1 (#8563)
+    Bump react-i18next from 17.0.16 to 18.0.5 in /modules/lti (#8558)
     
-    Bumps
-    [tools.jackson.core:jackson-core](https://github.com/FasterXML/jackson-core)
-    from 3.2.3 to 3.3.1.
+    Bumps [react-i18next](https://github.com/i18next/react-i18next) from
+    17.0.16 to 18.0.5.
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/i18next/react-i18next/blob/master/CHANGELOG.md">react-i18next's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>18.0.5</h2>
+    <ul>
+    <li>fix(Trans): a self-closing tag no longer counts for a component
+    whose name it ends with. With <code>&lt;IconLink/&gt;</code> or
+    <code>&lt;10/&gt;</code> in the translation, <code>&lt;Link&gt;the
+    docs&lt;/Link&gt;</code> or <code>&lt;0&gt;first&lt;/0&gt;</code>
+    rendered the component's own children instead of the translated text
+    (since 13.5.0). Thanks <a
+    href="https://github.com/Md-Nrahman"><code>@​Md-Nrahman</code></a> (<a
+    href="https://redirect.github.com/i18next/react-i18next/pull/1959">#1959</a>)</li>
+    <li>fix(warnings): <code>useTranslation</code> no longer logs
+    <code>SUSPENDED_WHILE_LOADING</code> when it suspends. The hook cannot
+    see whether a <code>&lt;Suspense&gt;</code> boundary is above it, so the
+    warning (development and <code>debug: true</code> only, since 17.0.10)
+    also told apps that had one to add one. The <code>ErrorCode</code> type
+    no longer lists it (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1957">#1957</a>)</li>
+    </ul>
+    <h2>18.0.4</h2>
+    <ul>
+    <li>fix(IcuTrans): a single child declaration in
+    <code>props.children</code> (<code>{ type: 'ul', props: { children: {
+    type: 'li' } } }</code>), which the types allow, works like a
+    one-element array: the nested tag no longer renders the outer component
+    again (it rendered
+    <code>&lt;ul&gt;&lt;ul&gt;a&lt;/ul&gt;&lt;/ul&gt;</code>, now
+    <code>&lt;ul&gt;&lt;li&gt;a&lt;/li&gt;&lt;/ul&gt;</code>), and an empty
+    tag no longer throws while React renders, outside
+    <code>IcuTrans</code>'s fallback. A React element or another object
+    without a <code>type</code> in <code>props.children</code> renders as
+    before (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1956">#1956</a>)</li>
+    </ul>
+    <h2>18.0.3</h2>
+    <ul>
+    <li>fix: <code>Trans</code> with children and <code>values</code> (or
+    <code>count</code>) no longer fills a placeholder that came in with a
+    value. The text <code>t()</code> returned was interpolated a second time
+    after parsing, with all variables, so <code>values={{ name:
+    '{{otherVar}}', otherVar: 'x' }}</code> rendered <code>x</code> instead
+    of <code>{{otherVar}}</code>, and a value containing its own placeholder
+    was filled twice. <code>interpolation.skipOnVariables</code> now holds
+    as in <code>t()</code>. Text that <code>t()</code> did not interpolate
+    (cimode, a <code>t</code> that returns the key, a format plugin,
+    <code>skipInterpolation</code>) is still filled after parsing (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1950">#1950</a>)</li>
+    </ul>
+    <h2>18.0.2</h2>
+    <ul>
+    <li>fix: <code>useTranslation</code>, <code>Trans</code> and
+    <code>IcuTrans</code> re-render for a <code>bindI18nStore</code> event
+    that fires after they rendered but before they subscribed (a bundle
+    added in a parent's layout effect, for example). They kept the old text,
+    because only the events their own subscription received changed their
+    snapshot (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1949">#1949</a>)</li>
+    </ul>
+    <h2>18.0.1</h2>
+    <ul>
+    <li>fix(types): declare <code>@types/react</code> as an optional peer
+    dependency. The type declarations import from <code>react</code>, and
+    with pnpm's global virtual store (<code>virtualStoreType: global</code>)
+    TypeScript resolved that to the untyped <code>react/index.js</code>, so
+    every React type in them became <code>any</code>: wrong props compiled,
+    callback parameters failed with TS7006. Under the default pnpm layout it
+    only worked through pnpm's hidden hoisting. The range is <code>*</code>,
+    so projects without TypeScript install nothing extra and an older
+    <code>@types/react</code> does not make npm fail (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1948">#1948</a>)</li>
+    <li>requires i18next 27.0.1 or later (peer <code>&gt;= 27.0.1</code>),
+    which keeps at most 1000 formatters in each cached format</li>
+    </ul>
+    <h2>18.0.0</h2>
+    <p>Released together with i18next 27. The migration guide lists every
+    change with what to do: <a
+    href="https://react.i18next.com/latest/migrating-v17-to-v18">https://react.i18next.com/latest/migrating-v17-to-v18</a></p>
+    <h3>Breaking changes</h3>
+    <ul>
+    <li>requires i18next 27 (peer <code>&gt;= 27.0.0</code>) and React 18 or
+    later (peer <code>&gt;= 18.0.0</code>). React 16 and 17 apps stay on
+    react-i18next 17: on i18next 27, use react-i18next 17.1.13 or later (it
+    brings the types of the <code>react</code> init options), or 18.
+    <code>useSyncExternalStore</code> comes from React itself, so
+    <code>use-sync-external-store</code> is no longer a dependency.</li>
+    <li><code>Trans</code> output no longer depends on
+    <code>interpolation.escapeValue</code>: it always decodes HTML entities
+    after parsing, as <code>IcuTrans</code> does, in text and in attribute
+    values, both with <code>react.unescape</code> (attribute values used the
+    built-in decoder before). With i18next's default <code>escapeValue:
+    true</code>, a value <code>Tom &amp; Jerry</code> rendered as <code>Tom
+    &amp;amp; Jerry</code> and a date <code>17/12/2025</code> as
+    <code>17&amp;#x2F;12&amp;#x2F;2025</code>; both now render as written,
+    and so do entities in the translation itself (<code>&amp;amp;</code>,
+    <code>&amp;lt;</code>, <code>&amp;nbsp;</code>, ...). Values still
+    render as text, never as markup (since 17.1.10). The
+    <code>shouldUnescape</code> prop and
+    <code>react.transDefaultProps.shouldUnescape</code> are ignored and warn
+    (<code>DEPRECATED_OPTION</code>, in development and with <code>debug:
+    true</code>); remove them. Snapshot tests that contain entities inside
+    <code>Trans</code> output need an update (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1903">#1903</a>,
+    <a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1893">#1893</a>).</li>
+    <li><code>Trans</code> and <code>IcuTrans</code> re-render on language
+    change by themselves: they subscribe to the <code>react.bindI18n</code>
+    (default <code>languageChanged</code>) and
+    <code>react.bindI18nStore</code> events, like
+    <code>useTranslation</code>. Before, they only updated when a parent
+    re-rendered (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1710">#1710</a>).
+    They still neither load translations nor suspend; with a <code>t</code>
+    prop, that <code>t</code> still decides the language.
+    <code>TransWithoutContext</code> and <code>IcuTransWithoutContext</code>
+    stay hook-free.</li>
+    <li>the <code>react</code> options of an instance stay on that instance.
+    <code>initReactI18next</code> copied them into module-wide defaults, so
+    a second instance without <code>react</code> options inherited, for
+    example, the first one's <code>useSuspense: false</code>. Set them on
+    every instance, or call <code>setDefaults()</code> once.</li>
+    <li>the <code>i18n</code> returned by <code>useTranslation</code> (and
+    passed by <code>withTranslation</code> and <code>Translation</code>)
+    forwards reads and writes to the instance. It was a copy taken when the
+    language changed, so after <code>await i18n.changeLanguage('de')</code>
+    the copy still said <code>en</code>, and properties set on it never
+    reached the instance. It is still a new object whenever the language
+    changes, for dependency arrays and the React Compiler. Because the old
+    object now reads the current language too, a check like
+    <code>prevProps.i18n.language !== this.props.i18n.language</code> (or
+    the language of a <code>usePrevious(i18n)</code>) no longer sees a
+    change: compare the objects (<code>prevProps.i18n !==
+    this.props.i18n</code>) or keep the previous language yourself.</li>
+    <li><code>useSSR</code> and <code>withSSR</code> call i18next's
+    <code>hydrate()</code> instead of writing
+    <code>resourceStore.data</code>, <code>options.ns</code>,
+    <code>initializedStoreOnce</code>, <code>isInitialized</code> and
+    <code>initializedLanguageOnce</code> themselves. Same behavior with real
+    instances, including the opt-out for cloned instances. Test mocks of
+    <code>i18n</code> used with <code>useSSR</code>/<code>withSSR</code> now
+    need a <code>hydrate</code> method, mocks that load before
+    <code>init()</code> need <code>once</code>, and mocks used with
+    <code>Trans</code> or <code>IcuTrans</code> need <code>on</code> and
+    <code>off</code>, since both subscribe to events now (with
+    <code>bindI18nStore</code> set, also <code>store.on</code> and
+    <code>store.off</code>): a minimal mock like <code>{ t, options,
+    language }</code> throws <code>i18n.on is not a function</code>.</li>
+    <li>the <code>react-i18next/icu.macro</code> Babel macro (deprecated
+    since 17.0.21) is removed, with the placeholder exports
+    <code>date</code>, <code>time</code>, <code>number</code>,
+    <code>select</code>, <code>plural</code> and <code>selectOrdinal</code>.
+    Write <code>IcuTrans</code> directly.</li>
+    <li>types: the <code>HTMLAttributes['children']</code> augmentation for
+    <code>allowObjectInHTMLChildren</code> moved to the opt-in
+    <code>react-i18next/augment-react</code>. Default installs no longer
+    change React's DOM types. With <code>allowObjectInHTMLChildren:
+    true</code>, add <code>import 'react-i18next/augment-react';</code> next
+    to your <code>CustomTypeOptions</code>; with current
+    <code>@types/react</code> it needs <code>skipLibCheck: true</code> (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1928">#1928</a>).</li>
+    <li>types: <code>I18nContext</code> is typed <code>{ i18n: i18n;
+    defaultNS?: string | string[] } | undefined</code>, as at runtime:
+    <code>useContext(I18nContext)</code> is <code>undefined</code> outside
+    an <code>I18nextProvider</code>. <code>getI18n()</code> keeps its
+    type.</li>
+    <li>types: react-i18next now declares the <code>react</code> init
+    options. i18next 27 keeps an empty <code>ReactOptions</code> interface
+    that react-i18next fills in, so <code>import type { ReactOptions } from
+    'i18next'</code> keeps working, and <code>ReactOptions</code> is also
+    exported from <code>react-i18next</code>. The
+    <code>defaultTransParent</code> docs no longer claim a
+    <code>'div'</code> default.</li>
+    <li>the UMD build no longer bundles i18next: it uses the global
+    <code>i18next</code> (load i18next's UMD build first) and shrinks from
+    71.3 KB to 26.2 KB minified. The AMD build (<code>dist/amd</code>) is
+    removed; AMD loaders can use the UMD file.</li>
+    <li><code>engines.node</code> is <code>&gt;=22</code>, and the build
+    targets ES2020 syntax with a fixed browser list instead of browserslist
+    <code>defaults</code>.</li>
+    </ul>
+    <h3>Other changes</h3>
+    <ul>
+    <li>feat: a <code>react-server</code> export condition for
+    <code>react-i18next</code>. In a React Server Component, <code>import {
+    Trans } from 'react-i18next'</code> failed with <code>createContext is
+    not a function</code>; it now resolves to an entry with
+    <code>Trans</code> and <code>IcuTrans</code> (the variants without React
+    context), <code>TransWithoutContext</code>,
+    <code>IcuTransWithoutContext</code>, <code>nodesToString</code>,
+    <code>initReactI18next</code>, <code>setI18n</code>/<code>getI18n</code>
+    and <code>setDefaults</code>/<code>getDefaults</code>. Hooks, HOCs,
+    <code>Translation</code>, <code>I18nextProvider</code> and the SSR
+    helpers stay client-only, so importing them there is a build error.
+    Without an <code>i18n</code> prop, the server <code>Trans</code> and
+    <code>IcuTrans</code> use the global instance (the one
+    <code>initReactI18next</code> registered), which is the wrong one with
+    an instance per request: pass that instance as <code>i18n</code>
+    (<code>t</code> is optional). A <code>t</code> alone is not enough,
+    because a <code>t</code> from <code>getFixedT</code> carries no
+    instance. In development and with <code>debug: true</code> they warn
+    about it (<code>GLOBAL_INSTANCE_ON_SERVER</code>) (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1759">#1759</a>,
+    <a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1840">#1840</a>).</li>
+    <li>fix(Trans): a component given for a self-closing tag
+    (<code>&lt;0/&gt;</code>) with children of its own is no longer
+    remounted on every render. <code>Trans</code> created a new component
+    type for it each time, so its state and effects were reset.</li>
+    <li>fix: warnings are deduplicated per i18next instance instead of once
+    per process, so a second instance reports its own problems. Clones
+    (<code>cloneInstance()</code>, for example one per request in
+    i18next-http-middleware) share their parent's, as they share its logger,
+    so they do not repeat them.</li>
+    <li>fix: a translation load waiting for <code>init()</code> uses
+    <code>i18n.once('initialized')</code> instead of removing its listener
+    with a delay.</li>
+    <li>fix(types): with <code>keySeparator: false</code> and a key prefix
+    (<code>useTranslation(ns, { keyPrefix })</code>,
+    <code>getFixedT</code>), the <code>values</code> of <code>Trans</code>
+    and <code>IcuTrans</code> are typed from the right key. The prefix and
+    the key were joined with the text <code>false</code>
+    (<code>nestedfalsec</code>), so no variables were checked; they are now
+    joined with <code>.</code>, as <code>getFixedT</code> does.</li>
+    <li>fix(types): <code>useSSR</code> takes its third argument <code>{
+    i18n }</code>, and the <code>useTranslation</code> options take
+    <code>bindI18nStore</code>, as at runtime. <code>ErrorCode</code> lists
+    <code>I18N_NOT_INITIALIZED</code>, <code>ICU_TRANS_RENDER_ERROR</code>
+    and <code>GLOBAL_INSTANCE_ON_SERVER</code>.</li>
+    <li>chore: a <code>files</code> whitelist replaces
+    <code>.npmignore</code>; <code>@babel/runtime</code> is no longer a
+    dependency.</li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
     <details>
     <summary>Commits</summary>
     <ul>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/fc929d766e1b4479afc7bb12aaeefa248f82c16b"><code>fc929d7</code></a>
-    [maven-release-plugin] prepare release jackson-core-3.3.1</li>
+    href="https://github.com/i18next/react-i18next/commit/d03d5c1bf8e7b0caf56c28af55fed22ebf37ae52"><code>d03d5c1</code></a>
+    18.0.5</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/8dc8edc0d95da4e2804da1bfafe0cf66b6de3cfa"><code>8dc8edc</code></a>
-    Prep for 3.3.1 release</li>
+    href="https://github.com/i18next/react-i18next/commit/d03956cb918c07424d0aba5681b41a2302402ed5"><code>d03956c</code></a>
+    build</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/52f1b9088fff590eac4ba50f8b6f748d3a33998a"><code>52f1b90</code></a>
-    Merge branch '3.2' into 3.3</li>
+    href="https://github.com/i18next/react-i18next/commit/78ccd9838a73f84b9c9d3adad2797178de11de45"><code>78ccd98</code></a>
+    changelog for 18.0.5</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/41c571d3d1eea7b37981823baec982f5b431d9c4"><code>41c571d</code></a>
-    Merge branch '3.1' into 3.2</li>
+    href="https://github.com/i18next/react-i18next/commit/b4e91bce03cc3747bc1ed4500394109527fe651d"><code>b4e91bc</code></a>
+    changelog: <a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1959">#1959</a>
+    under Unreleased</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/1a5899cc0def330a66f936939f4c785119a4b74f"><code>1a5899c</code></a>
-    Post-release dep version bump</li>
+    href="https://github.com/i18next/react-i18next/commit/eb72a95c43238108604bd8902f064363938b9fc1"><code>eb72a95</code></a>
+    fix(Trans): match the whole name when looking for a self-closing tag (<a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1959">#1959</a>)</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/f470ba83d2b2561c2aada0dac6e9b830838701e5"><code>f470ba8</code></a>
-    [maven-release-plugin] prepare for next development iteration</li>
+    href="https://github.com/i18next/react-i18next/commit/e4109d643d363f104cffaf28414d4a7cfb0a2879"><code>e4109d6</code></a>
+    changelog: <a
+    href="https://redirect.github.com/i18next/react-i18next/issues/1957">#1957</a>
+    under Unreleased</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/6af664391f3afd0569d0a45cc6260003177a0827"><code>6af6643</code></a>
-    [maven-release-plugin] prepare release jackson-core-3.1.10</li>
+    href="https://github.com/i18next/react-i18next/commit/7162fc646a3a5d51ba35e556aa4cd263caa79cf1"><code>7162fc6</code></a>
+    fix(warnings): useTranslation no longer logs SUSPENDED_WHILE_LOADING
+    when it ...</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/c241d4addbcc9bae3cad123c778712d77524d4eb"><code>c241d4a</code></a>
-    Prep for 3.1.10 release</li>
+    href="https://github.com/i18next/react-i18next/commit/2b3bc3beb416a39933fb111d027a30a975c57762"><code>2b3bc3b</code></a>
+    18.0.4</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/eb008e524c41dddd0fc46f95c00a05ec9f9ea37f"><code>eb008e5</code></a>
-    Merge branch '2.x' into 3.1</li>
+    href="https://github.com/i18next/react-i18next/commit/aa522b3ce6f14ed3929082c9b8594c5373b4a050"><code>aa522b3</code></a>
+    build</li>
     <li><a
-    href="https://github.com/FasterXML/jackson-core/commit/89da16dd1a3eaab702d911b10a949aecac8d78ed"><code>89da16d</code></a>
-    Merge branch '2.23' into 2.x</li>
+    href="https://github.com/i18next/react-i18next/commit/3c2d46179991cc19485668e68928564e9f8d7303"><code>3c2d461</code></a>
+    changelog for 18.0.4</li>
     <li>Additional commits viewable in <a
-    href="https://github.com/FasterXML/jackson-core/compare/jackson-core-3.2.3...jackson-core-3.3.1">compare
+    href="https://github.com/i18next/react-i18next/compare/v17.0.16...v18.0.5">compare
     view</a></li>
     </ul>
     </details>
     <br />
-    
-    
-    [![Dependabot compatibility
-    score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=tools.jackson.core:jackson-core&package-manager=maven&previous-version=3.2.3&new-version=3.3.1)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-    
-    Dependabot will resolve any conflicts with this PR as long as you don't
-    alter it yourself. You can also trigger a rebase manually by commenting
-    `@dependabot rebase`.
-    
-    [//]: # (dependabot-automerge-start)
-    [//]: # (dependabot-automerge-end)
-    
-    ---
-    
-    <details>
-    <summary>Dependabot commands and options</summary>
-    <br />
-    
-    You can trigger Dependabot actions by commenting on this PR:
-    - `@dependabot rebase` will rebase this PR
-    - `@dependabot recreate` will recreate this PR, overwriting any edits
-    that have been made to it
-    - `@dependabot show <dependency name> ignore conditions` will show all
-    of the ignore conditions of the specified dependency
-    - `@dependabot ignore this major version` will close this PR and stop
-    Dependabot creating any more for this major version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this minor version` will close this PR and stop
-    Dependabot creating any more for this minor version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this dependency` will close this PR and stop
-    Dependabot creating any more for this dependency (unless you reopen the
-    PR or upgrade to it yourself)
-    
-    
-    </details>
