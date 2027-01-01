@@ -1,44 +1,1052 @@
-commit 0f37e57ad24a7abb592b35368e5213d410a31fa1
+commit 7942191b86deb52e6dbdbd9f093c348bd161c996
 Author: Lars Kiesow <lkiesow@uos.de>
-Date:   Thu Dec 31 11:33:16 2026 +0100
+Date:   Fri Jan 1 15:44:42 2027 +0100
 
-    Bump js-yaml from 4.3.2 to 4.3.3 in /modules/graphql-ui (#8551)
+    Bump the httpcomponents group with 5 updates (#8559)
     
-    Bumps [js-yaml](https://github.com/nodeca/js-yaml) from 4.3.2 to 4.3.3.
+    Bumps the httpcomponents group with 5 updates:
+    
+    | Package | From | To |
+    | --- | --- | --- |
+    |
+    [org.apache.httpcomponents.client5:httpclient5](https://github.com/apache/httpcomponents-client)
+    | `5.6.5` | `5.7` |
+    |
+    [org.apache.httpcomponents.client5:httpclient5-fluent](https://github.com/apache/httpcomponents-client)
+    | `5.6.5` | `5.7` |
+    |
+    [org.apache.httpcomponents.core5:httpcore5](https://github.com/apache/httpcomponents-core)
+    | `5.5` | `5.5.1` |
+    |
+    [org.apache.httpcomponents.core5:httpcore5-h2](https://github.com/apache/httpcomponents-core)
+    | `5.5` | `5.5.1` |
+    |
+    [org.apache.httpcomponents.core5:httpcore5-reactive](https://github.com/apache/httpcomponents-core)
+    | `5.5` | `5.5.1` |
+    
+    Updates `org.apache.httpcomponents.client5:httpclient5` from 5.6.5 to
+    5.7
     <details>
     <summary>Changelog</summary>
     <p><em>Sourced from <a
-    href="https://github.com/nodeca/js-yaml/blob/4.3.3/CHANGELOG.md">js-yaml's
+    href="https://github.com/apache/httpcomponents-client/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.client5:httpclient5's
     changelog</a>.</em></p>
     <blockquote>
-    <h2>4.3.3 - 2026-12-06</h2>
-    <h3>Security</h3>
+    <h2>Release 5.7</h2>
+    <p>This is the first GA release in the 5.7 release series. The 5.7 line
+    introduces several
+    new modules with Server-Sent Events (SSE) client, WebSocket client and
+    Jakarta REST
+    client implementations that build upon the common foundation of the core
+    and client
+    modules. Please note the Jakarta REST client presently supports a
+    sub-set of jakarta.ws.rs
+    APIs only. The 5.7 line also introduces full support for QUERY method
+    including QUERY
+    response caching and Happy Eyeballs connectivity.</p>
+    <p>Notable changes and features included in the 5.7 series:</p>
     <ul>
-    <li>Limit string length when converting array keys to strings to prevent
-    potential DoS.</li>
+    <li>
+    <p>[Experimental] Server-Sent Events (SSE) client optimized to handle
+    push event streams.</p>
+    </li>
+    <li>
+    <p>[Experimental] WebSocket protocol support (client-side and
+    server-side).</p>
+    </li>
+    <li>
+    <p>[Experimental] Optional execution queue that enforces a limit on the
+    number of requests
+    executed concurrently by the same async client instance.</p>
+    </li>
+    <li>
+    <p>Caffeine-based cache backend.</p>
+    </li>
+    <li>
+    <p>OFFLOCK pool concurrency policy for connection pools (classic and
+    async).</p>
+    </li>
+    <li>
+    <p>TLS-Required mode support.</p>
+    </li>
+    <li>
+    <p>Jakarta REST client, supporting a subset of jakarta.ws.rs APIs.</p>
+    </li>
+    <li>
+    <p>QUERY method support / QUERY response caching support.</p>
+    </li>
+    <li>
+    <p>[Experimental] Support for Happy Eyeballs connectivity (RFC
+    8305).</p>
+    </li>
     </ul>
+    <p>Compatibility notes:</p>
+    <ul>
+    <li>
+    <p>Client and connection pool builders no longer make direct use of
+    <code>http(s).protocols</code>,
+    <code>http(s).proxyUser</code>, <code>http(s).proxyPassword</code>,
+    <code>http.agent</code>, <code>http.keepAlive</code> and
+    <code>http.auth.ntlm.domain</code> system properties. Please note that
+    some of those properties may
+    still be used by Authenticator#requestPasswordAuthentication
+    internally.</p>
+    </li>
+    <li>
+    <p>Connection pool builders now respect JSSE system properties by
+    default.</p>
+    </li>
+    <li>
+    <p>Standard async HttpClient now uses message exchange multiplexing over
+    active HTTP/2
+    connections by default.</p>
+    </li>
+    <li>
+    <p>Idle connection eviction is deprecated in favor of connection
+    expiration management
+    and expired connection eviction.</p>
+    </li>
+    <li>
+    <p>Standard Request retry strategy now pauses for 1 second by default
+    before retrying
+    requests failed due to an I/O error.</p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
     </blockquote>
+    <p>... (truncated)</p>
     </details>
     <details>
     <summary>Commits</summary>
     <ul>
     <li><a
-    href="https://github.com/nodeca/js-yaml/commit/ea935ddd194d273e74d9351b0dcde17f5b4bf8e4"><code>ea935dd</code></a>
-    4.3.3 released</li>
+    href="https://github.com/apache/httpcomponents-client/commit/50d12ad8e4d5afba36c96bf3f5460ac73fc60bbe"><code>50d12ad</code></a>
+    HttpClient 5.7 release</li>
     <li><a
-    href="https://github.com/nodeca/js-yaml/commit/6fadd42338281b99b4d2d1cffe38e46b6adb3955"><code>6fadd42</code></a>
-    Limit string length when converting array keys to strings to prevent
-    potentia...</li>
-    <li>See full diff in <a
-    href="https://github.com/nodeca/js-yaml/compare/4.3.2...4.3.3">compare
+    href="https://github.com/apache/httpcomponents-client/commit/112f12a9ef0a6a4dd6a383ee34796543eb0066f7"><code>112f12a</code></a>
+    Updated release notes for HttpClient 5.7 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/b84641e4d699181344076cdc534bc81c536e72f9"><code>b84641e</code></a>
+    Use PathSegmentCodec#optimizePathSegments from core</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/8ef656164ab1477c6650aa0e984d0b122e189265"><code>8ef6561</code></a>
+    MultihomeIOSessionRequester: explicit locking</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/bee41c875eb52d0c17fdf9e9d57e8591424c7531"><code>bee41c8</code></a>
+    size the cnonce from the base algorithm in DigestScheme</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/fbc725ff527b1af0a48ff6cd698b6e8695f38994"><code>fbc725f</code></a>
+    Upgraded HttpCore to version 5.5.1</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/e5da7f7d53093ef3068628a2c048a234ec8722cb"><code>e5da7f7</code></a>
+    Propagate the TLS upgrade callback in MeteredAsyncConnectionManager</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/6b10216260f71e9ff38dd0aed4048cf400782587"><code>6b10216</code></a>
+    install RequestValidateTrace in H2AsyncClientBuilder</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/dc3b6486e2d17350ace35c4aaed7e11972d1fa21"><code>dc3b648</code></a>
+    Strip Cookie from the request headers stored in HttpCacheEntry</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/58d2478b8df710fed56c6b62ca694d1bc834ef37"><code>58d2478</code></a>
+    Do not follow a symbolic link when reading a cache file</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-client/compare/rel/v5.6.5...rel/v5.7">compare
     view</a></li>
     </ul>
     </details>
     <br />
     
+    Updates `org.apache.httpcomponents.client5:httpclient5-fluent` from
+    5.6.5 to 5.7
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-client/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.client5:httpclient5-fluent's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.7</h2>
+    <p>This is the first GA release in the 5.7 release series. The 5.7 line
+    introduces several
+    new modules with Server-Sent Events (SSE) client, WebSocket client and
+    Jakarta REST
+    client implementations that build upon the common foundation of the core
+    and client
+    modules. Please note the Jakarta REST client presently supports a
+    sub-set of jakarta.ws.rs
+    APIs only. The 5.7 line also introduces full support for QUERY method
+    including QUERY
+    response caching and Happy Eyeballs connectivity.</p>
+    <p>Notable changes and features included in the 5.7 series:</p>
+    <ul>
+    <li>
+    <p>[Experimental] Server-Sent Events (SSE) client optimized to handle
+    push event streams.</p>
+    </li>
+    <li>
+    <p>[Experimental] WebSocket protocol support (client-side and
+    server-side).</p>
+    </li>
+    <li>
+    <p>[Experimental] Optional execution queue that enforces a limit on the
+    number of requests
+    executed concurrently by the same async client instance.</p>
+    </li>
+    <li>
+    <p>Caffeine-based cache backend.</p>
+    </li>
+    <li>
+    <p>OFFLOCK pool concurrency policy for connection pools (classic and
+    async).</p>
+    </li>
+    <li>
+    <p>TLS-Required mode support.</p>
+    </li>
+    <li>
+    <p>Jakarta REST client, supporting a subset of jakarta.ws.rs APIs.</p>
+    </li>
+    <li>
+    <p>QUERY method support / QUERY response caching support.</p>
+    </li>
+    <li>
+    <p>[Experimental] Support for Happy Eyeballs connectivity (RFC
+    8305).</p>
+    </li>
+    </ul>
+    <p>Compatibility notes:</p>
+    <ul>
+    <li>
+    <p>Client and connection pool builders no longer make direct use of
+    <code>http(s).protocols</code>,
+    <code>http(s).proxyUser</code>, <code>http(s).proxyPassword</code>,
+    <code>http.agent</code>, <code>http.keepAlive</code> and
+    <code>http.auth.ntlm.domain</code> system properties. Please note that
+    some of those properties may
+    still be used by Authenticator#requestPasswordAuthentication
+    internally.</p>
+    </li>
+    <li>
+    <p>Connection pool builders now respect JSSE system properties by
+    default.</p>
+    </li>
+    <li>
+    <p>Standard async HttpClient now uses message exchange multiplexing over
+    active HTTP/2
+    connections by default.</p>
+    </li>
+    <li>
+    <p>Idle connection eviction is deprecated in favor of connection
+    expiration management
+    and expired connection eviction.</p>
+    </li>
+    <li>
+    <p>Standard Request retry strategy now pauses for 1 second by default
+    before retrying
+    requests failed due to an I/O error.</p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/50d12ad8e4d5afba36c96bf3f5460ac73fc60bbe"><code>50d12ad</code></a>
+    HttpClient 5.7 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/112f12a9ef0a6a4dd6a383ee34796543eb0066f7"><code>112f12a</code></a>
+    Updated release notes for HttpClient 5.7 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/b84641e4d699181344076cdc534bc81c536e72f9"><code>b84641e</code></a>
+    Use PathSegmentCodec#optimizePathSegments from core</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/8ef656164ab1477c6650aa0e984d0b122e189265"><code>8ef6561</code></a>
+    MultihomeIOSessionRequester: explicit locking</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/bee41c875eb52d0c17fdf9e9d57e8591424c7531"><code>bee41c8</code></a>
+    size the cnonce from the base algorithm in DigestScheme</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/fbc725ff527b1af0a48ff6cd698b6e8695f38994"><code>fbc725f</code></a>
+    Upgraded HttpCore to version 5.5.1</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/e5da7f7d53093ef3068628a2c048a234ec8722cb"><code>e5da7f7</code></a>
+    Propagate the TLS upgrade callback in MeteredAsyncConnectionManager</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/6b10216260f71e9ff38dd0aed4048cf400782587"><code>6b10216</code></a>
+    install RequestValidateTrace in H2AsyncClientBuilder</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/dc3b6486e2d17350ace35c4aaed7e11972d1fa21"><code>dc3b648</code></a>
+    Strip Cookie from the request headers stored in HttpCacheEntry</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/58d2478b8df710fed56c6b62ca694d1bc834ef37"><code>58d2478</code></a>
+    Do not follow a symbolic link when reading a cache file</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-client/compare/rel/v5.6.5...rel/v5.7">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
     
-    [![Dependabot compatibility
-    score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=js-yaml&package-manager=npm_and_yarn&previous-version=4.3.2&new-version=4.3.3)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+    Updates `org.apache.httpcomponents.client5:httpclient5-fluent` from
+    5.6.5 to 5.7
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-client/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.client5:httpclient5-fluent's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.7</h2>
+    <p>This is the first GA release in the 5.7 release series. The 5.7 line
+    introduces several
+    new modules with Server-Sent Events (SSE) client, WebSocket client and
+    Jakarta REST
+    client implementations that build upon the common foundation of the core
+    and client
+    modules. Please note the Jakarta REST client presently supports a
+    sub-set of jakarta.ws.rs
+    APIs only. The 5.7 line also introduces full support for QUERY method
+    including QUERY
+    response caching and Happy Eyeballs connectivity.</p>
+    <p>Notable changes and features included in the 5.7 series:</p>
+    <ul>
+    <li>
+    <p>[Experimental] Server-Sent Events (SSE) client optimized to handle
+    push event streams.</p>
+    </li>
+    <li>
+    <p>[Experimental] WebSocket protocol support (client-side and
+    server-side).</p>
+    </li>
+    <li>
+    <p>[Experimental] Optional execution queue that enforces a limit on the
+    number of requests
+    executed concurrently by the same async client instance.</p>
+    </li>
+    <li>
+    <p>Caffeine-based cache backend.</p>
+    </li>
+    <li>
+    <p>OFFLOCK pool concurrency policy for connection pools (classic and
+    async).</p>
+    </li>
+    <li>
+    <p>TLS-Required mode support.</p>
+    </li>
+    <li>
+    <p>Jakarta REST client, supporting a subset of jakarta.ws.rs APIs.</p>
+    </li>
+    <li>
+    <p>QUERY method support / QUERY response caching support.</p>
+    </li>
+    <li>
+    <p>[Experimental] Support for Happy Eyeballs connectivity (RFC
+    8305).</p>
+    </li>
+    </ul>
+    <p>Compatibility notes:</p>
+    <ul>
+    <li>
+    <p>Client and connection pool builders no longer make direct use of
+    <code>http(s).protocols</code>,
+    <code>http(s).proxyUser</code>, <code>http(s).proxyPassword</code>,
+    <code>http.agent</code>, <code>http.keepAlive</code> and
+    <code>http.auth.ntlm.domain</code> system properties. Please note that
+    some of those properties may
+    still be used by Authenticator#requestPasswordAuthentication
+    internally.</p>
+    </li>
+    <li>
+    <p>Connection pool builders now respect JSSE system properties by
+    default.</p>
+    </li>
+    <li>
+    <p>Standard async HttpClient now uses message exchange multiplexing over
+    active HTTP/2
+    connections by default.</p>
+    </li>
+    <li>
+    <p>Idle connection eviction is deprecated in favor of connection
+    expiration management
+    and expired connection eviction.</p>
+    </li>
+    <li>
+    <p>Standard Request retry strategy now pauses for 1 second by default
+    before retrying
+    requests failed due to an I/O error.</p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/50d12ad8e4d5afba36c96bf3f5460ac73fc60bbe"><code>50d12ad</code></a>
+    HttpClient 5.7 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/112f12a9ef0a6a4dd6a383ee34796543eb0066f7"><code>112f12a</code></a>
+    Updated release notes for HttpClient 5.7 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/b84641e4d699181344076cdc534bc81c536e72f9"><code>b84641e</code></a>
+    Use PathSegmentCodec#optimizePathSegments from core</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/8ef656164ab1477c6650aa0e984d0b122e189265"><code>8ef6561</code></a>
+    MultihomeIOSessionRequester: explicit locking</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/bee41c875eb52d0c17fdf9e9d57e8591424c7531"><code>bee41c8</code></a>
+    size the cnonce from the base algorithm in DigestScheme</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/fbc725ff527b1af0a48ff6cd698b6e8695f38994"><code>fbc725f</code></a>
+    Upgraded HttpCore to version 5.5.1</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/e5da7f7d53093ef3068628a2c048a234ec8722cb"><code>e5da7f7</code></a>
+    Propagate the TLS upgrade callback in MeteredAsyncConnectionManager</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/6b10216260f71e9ff38dd0aed4048cf400782587"><code>6b10216</code></a>
+    install RequestValidateTrace in H2AsyncClientBuilder</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/dc3b6486e2d17350ace35c4aaed7e11972d1fa21"><code>dc3b648</code></a>
+    Strip Cookie from the request headers stored in HttpCacheEntry</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-client/commit/58d2478b8df710fed56c6b62ca694d1bc834ef37"><code>58d2478</code></a>
+    Do not follow a symbolic link when reading a cache file</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-client/compare/rel/v5.6.5...rel/v5.7">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `org.apache.httpcomponents.core5:httpcore5` from 5.5 to 5.5.1
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-core/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.core5:httpcore5's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.5.1</h2>
+    <p>This maintenance release fixes several defects found since the
+    previous release including
+    a defect in the HTTP/2 rapid reset defence logic.</p>
+    <h2>Change Log</h2>
+    <ul>
+    <li>
+    <p>HTTP/2: Reject duplicate host header field lines.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>HTTP/2: Validate request pseudo-header values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>SharedOutputBuffer: request output to flush the state when aborted.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by request
+    HttpEntity
+    when streaming out its content to the underlying HTTP connection.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Consume inbound frames received on expired H2 streams.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Do not count a reserved stream already locally reset as
+    opened.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HPACK encoder: filter characters before byte conversion when no
+    charset encoder is configured.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Purge closed HTTP/2 streams regardless of connection output
+    window.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ZoneIdSupport: Fix double-bracketing of IPv6 literals (<a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1548">#1548</a>).
+    Contributed by Gary Gregory <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ForwardedRequest: Escape quoted-string parameter values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>ClassicToAsyncRequestProducer: Prevent chunked requests from being
+    reported complete after
+    a failed write.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Discard DATA frames received on streams refused prior to
+    activation.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Charge server-triggered local stream resets against the
+    rapid-reset limit.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/0c9f51b40b948b9972c87c0fe3d1dbe498a99624"><code>0c9f51b</code></a>
+    HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/c68e286e959f092036d33a2fa9c4820b17bbcd60"><code>c68e286</code></a>
+    Updated release notes for HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/696aa99606464c987efe48857ddfcd68b8d69a18"><code>696aa99</code></a>
+    reject duplicate host header field lines in H2RequestValidateHost</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6b07242ae58d7005deb8e323da2cb1d2f1fa719d"><code>6b07242</code></a>
+    validate request pseudo-header values in DefaultH2RequestConverter</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6d6e0b4a027c0faf4269f06f2cf7a87b7fc54b1b"><code>6d6e0b4</code></a>
+    SharedOutputBuffer: request output to flush the state when aborted</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/7d0bbaaf2ce3e075d1989f9c176b1c2fa04ec0b9"><code>7d0bbaa</code></a>
+    Enabled delayed request submission integration test for HTTP/1.1
+    transport</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/98668730450827de0d447523c8b878c81fd8e517"><code>9866873</code></a>
+    Disbled test case failing intermittently in CI and local envs</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/e32b9a3b4778e50bd2a9878d57fa7737ba1a203a"><code>e32b9a3</code></a>
+    Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by ...</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/52116cecb4c2db0df947cf34a9aa7729f08d5132"><code>52116ce</code></a>
+    Consume inbound frames received on expired H2 streams</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/544d565e30b051be464355c15878c152d15c6a6d"><code>544d565</code></a>
+    Do not count a reserved stream already locally reset as opened</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-core/compare/rel/v5.5...rel/v5.5.1">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `org.apache.httpcomponents.core5:httpcore5-h2` from 5.5 to 5.5.1
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-core/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.core5:httpcore5-h2's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.5.1</h2>
+    <p>This maintenance release fixes several defects found since the
+    previous release including
+    a defect in the HTTP/2 rapid reset defence logic.</p>
+    <h2>Change Log</h2>
+    <ul>
+    <li>
+    <p>HTTP/2: Reject duplicate host header field lines.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>HTTP/2: Validate request pseudo-header values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>SharedOutputBuffer: request output to flush the state when aborted.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by request
+    HttpEntity
+    when streaming out its content to the underlying HTTP connection.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Consume inbound frames received on expired H2 streams.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Do not count a reserved stream already locally reset as
+    opened.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HPACK encoder: filter characters before byte conversion when no
+    charset encoder is configured.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Purge closed HTTP/2 streams regardless of connection output
+    window.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ZoneIdSupport: Fix double-bracketing of IPv6 literals (<a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1548">#1548</a>).
+    Contributed by Gary Gregory <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ForwardedRequest: Escape quoted-string parameter values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>ClassicToAsyncRequestProducer: Prevent chunked requests from being
+    reported complete after
+    a failed write.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Discard DATA frames received on streams refused prior to
+    activation.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Charge server-triggered local stream resets against the
+    rapid-reset limit.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/0c9f51b40b948b9972c87c0fe3d1dbe498a99624"><code>0c9f51b</code></a>
+    HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/c68e286e959f092036d33a2fa9c4820b17bbcd60"><code>c68e286</code></a>
+    Updated release notes for HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/696aa99606464c987efe48857ddfcd68b8d69a18"><code>696aa99</code></a>
+    reject duplicate host header field lines in H2RequestValidateHost</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6b07242ae58d7005deb8e323da2cb1d2f1fa719d"><code>6b07242</code></a>
+    validate request pseudo-header values in DefaultH2RequestConverter</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6d6e0b4a027c0faf4269f06f2cf7a87b7fc54b1b"><code>6d6e0b4</code></a>
+    SharedOutputBuffer: request output to flush the state when aborted</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/7d0bbaaf2ce3e075d1989f9c176b1c2fa04ec0b9"><code>7d0bbaa</code></a>
+    Enabled delayed request submission integration test for HTTP/1.1
+    transport</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/98668730450827de0d447523c8b878c81fd8e517"><code>9866873</code></a>
+    Disbled test case failing intermittently in CI and local envs</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/e32b9a3b4778e50bd2a9878d57fa7737ba1a203a"><code>e32b9a3</code></a>
+    Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by ...</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/52116cecb4c2db0df947cf34a9aa7729f08d5132"><code>52116ce</code></a>
+    Consume inbound frames received on expired H2 streams</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/544d565e30b051be464355c15878c152d15c6a6d"><code>544d565</code></a>
+    Do not count a reserved stream already locally reset as opened</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-core/compare/rel/v5.5...rel/v5.5.1">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `org.apache.httpcomponents.core5:httpcore5-reactive` from 5.5 to
+    5.5.1
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-core/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.core5:httpcore5-reactive's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.5.1</h2>
+    <p>This maintenance release fixes several defects found since the
+    previous release including
+    a defect in the HTTP/2 rapid reset defence logic.</p>
+    <h2>Change Log</h2>
+    <ul>
+    <li>
+    <p>HTTP/2: Reject duplicate host header field lines.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>HTTP/2: Validate request pseudo-header values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>SharedOutputBuffer: request output to flush the state when aborted.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by request
+    HttpEntity
+    when streaming out its content to the underlying HTTP connection.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Consume inbound frames received on expired H2 streams.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Do not count a reserved stream already locally reset as
+    opened.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HPACK encoder: filter characters before byte conversion when no
+    charset encoder is configured.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Purge closed HTTP/2 streams regardless of connection output
+    window.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ZoneIdSupport: Fix double-bracketing of IPv6 literals (<a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1548">#1548</a>).
+    Contributed by Gary Gregory <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ForwardedRequest: Escape quoted-string parameter values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>ClassicToAsyncRequestProducer: Prevent chunked requests from being
+    reported complete after
+    a failed write.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Discard DATA frames received on streams refused prior to
+    activation.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Charge server-triggered local stream resets against the
+    rapid-reset limit.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/0c9f51b40b948b9972c87c0fe3d1dbe498a99624"><code>0c9f51b</code></a>
+    HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/c68e286e959f092036d33a2fa9c4820b17bbcd60"><code>c68e286</code></a>
+    Updated release notes for HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/696aa99606464c987efe48857ddfcd68b8d69a18"><code>696aa99</code></a>
+    reject duplicate host header field lines in H2RequestValidateHost</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6b07242ae58d7005deb8e323da2cb1d2f1fa719d"><code>6b07242</code></a>
+    validate request pseudo-header values in DefaultH2RequestConverter</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6d6e0b4a027c0faf4269f06f2cf7a87b7fc54b1b"><code>6d6e0b4</code></a>
+    SharedOutputBuffer: request output to flush the state when aborted</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/7d0bbaaf2ce3e075d1989f9c176b1c2fa04ec0b9"><code>7d0bbaa</code></a>
+    Enabled delayed request submission integration test for HTTP/1.1
+    transport</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/98668730450827de0d447523c8b878c81fd8e517"><code>9866873</code></a>
+    Disbled test case failing intermittently in CI and local envs</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/e32b9a3b4778e50bd2a9878d57fa7737ba1a203a"><code>e32b9a3</code></a>
+    Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by ...</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/52116cecb4c2db0df947cf34a9aa7729f08d5132"><code>52116ce</code></a>
+    Consume inbound frames received on expired H2 streams</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/544d565e30b051be464355c15878c152d15c6a6d"><code>544d565</code></a>
+    Do not count a reserved stream already locally reset as opened</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-core/compare/rel/v5.5...rel/v5.5.1">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `org.apache.httpcomponents.core5:httpcore5-h2` from 5.5 to 5.5.1
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-core/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.core5:httpcore5-h2's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.5.1</h2>
+    <p>This maintenance release fixes several defects found since the
+    previous release including
+    a defect in the HTTP/2 rapid reset defence logic.</p>
+    <h2>Change Log</h2>
+    <ul>
+    <li>
+    <p>HTTP/2: Reject duplicate host header field lines.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>HTTP/2: Validate request pseudo-header values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>SharedOutputBuffer: request output to flush the state when aborted.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by request
+    HttpEntity
+    when streaming out its content to the underlying HTTP connection.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Consume inbound frames received on expired H2 streams.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Do not count a reserved stream already locally reset as
+    opened.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HPACK encoder: filter characters before byte conversion when no
+    charset encoder is configured.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Purge closed HTTP/2 streams regardless of connection output
+    window.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ZoneIdSupport: Fix double-bracketing of IPv6 literals (<a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1548">#1548</a>).
+    Contributed by Gary Gregory <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ForwardedRequest: Escape quoted-string parameter values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>ClassicToAsyncRequestProducer: Prevent chunked requests from being
+    reported complete after
+    a failed write.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Discard DATA frames received on streams refused prior to
+    activation.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Charge server-triggered local stream resets against the
+    rapid-reset limit.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/0c9f51b40b948b9972c87c0fe3d1dbe498a99624"><code>0c9f51b</code></a>
+    HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/c68e286e959f092036d33a2fa9c4820b17bbcd60"><code>c68e286</code></a>
+    Updated release notes for HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/696aa99606464c987efe48857ddfcd68b8d69a18"><code>696aa99</code></a>
+    reject duplicate host header field lines in H2RequestValidateHost</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6b07242ae58d7005deb8e323da2cb1d2f1fa719d"><code>6b07242</code></a>
+    validate request pseudo-header values in DefaultH2RequestConverter</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6d6e0b4a027c0faf4269f06f2cf7a87b7fc54b1b"><code>6d6e0b4</code></a>
+    SharedOutputBuffer: request output to flush the state when aborted</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/7d0bbaaf2ce3e075d1989f9c176b1c2fa04ec0b9"><code>7d0bbaa</code></a>
+    Enabled delayed request submission integration test for HTTP/1.1
+    transport</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/98668730450827de0d447523c8b878c81fd8e517"><code>9866873</code></a>
+    Disbled test case failing intermittently in CI and local envs</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/e32b9a3b4778e50bd2a9878d57fa7737ba1a203a"><code>e32b9a3</code></a>
+    Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by ...</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/52116cecb4c2db0df947cf34a9aa7729f08d5132"><code>52116ce</code></a>
+    Consume inbound frames received on expired H2 streams</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/544d565e30b051be464355c15878c152d15c6a6d"><code>544d565</code></a>
+    Do not count a reserved stream already locally reset as opened</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-core/compare/rel/v5.5...rel/v5.5.1">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
+    Updates `org.apache.httpcomponents.core5:httpcore5-reactive` from 5.5 to
+    5.5.1
+    <details>
+    <summary>Changelog</summary>
+    <p><em>Sourced from <a
+    href="https://github.com/apache/httpcomponents-core/blob/master/RELEASE_NOTES.txt">org.apache.httpcomponents.core5:httpcore5-reactive's
+    changelog</a>.</em></p>
+    <blockquote>
+    <h2>Release 5.5.1</h2>
+    <p>This maintenance release fixes several defects found since the
+    previous release including
+    a defect in the HTTP/2 rapid reset defence logic.</p>
+    <h2>Change Log</h2>
+    <ul>
+    <li>
+    <p>HTTP/2: Reject duplicate host header field lines.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>HTTP/2: Validate request pseudo-header values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>SharedOutputBuffer: request output to flush the state when aborted.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by request
+    HttpEntity
+    when streaming out its content to the underlying HTTP connection.
+    Contributed by Oleg Kalnichevski <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Consume inbound frames received on expired H2 streams.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Do not count a reserved stream already locally reset as
+    opened.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HPACK encoder: filter characters before byte conversion when no
+    charset encoder is configured.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Purge closed HTTP/2 streams regardless of connection output
+    window.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ZoneIdSupport: Fix double-bracketing of IPv6 literals (<a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1548">#1548</a>).
+    Contributed by Gary Gregory <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>ForwardedRequest: Escape quoted-string parameter values.
+    Contributed by Naveed Khan &lt;dxbnaveed.k at gmail.com&gt;</p>
+    </li>
+    <li>
+    <p>ClassicToAsyncRequestProducer: Prevent chunked requests from being
+    reported complete after
+    a failed write.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Discard DATA frames received on streams refused prior to
+    activation.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    <li>
+    <p>HTTP/2: Charge server-triggered local stream resets against the
+    rapid-reset limit.
+    Contributed by Arturo Bernal <!-- raw HTML omitted --></p>
+    </li>
+    </ul>
+    <!-- raw HTML omitted -->
+    </blockquote>
+    <p>... (truncated)</p>
+    </details>
+    <details>
+    <summary>Commits</summary>
+    <ul>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/0c9f51b40b948b9972c87c0fe3d1dbe498a99624"><code>0c9f51b</code></a>
+    HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/c68e286e959f092036d33a2fa9c4820b17bbcd60"><code>c68e286</code></a>
+    Updated release notes for HttpCore 5.5.1 release</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/696aa99606464c987efe48857ddfcd68b8d69a18"><code>696aa99</code></a>
+    reject duplicate host header field lines in H2RequestValidateHost</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6b07242ae58d7005deb8e323da2cb1d2f1fa719d"><code>6b07242</code></a>
+    validate request pseudo-header values in DefaultH2RequestConverter</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/6d6e0b4a027c0faf4269f06f2cf7a87b7fc54b1b"><code>6d6e0b4</code></a>
+    SharedOutputBuffer: request output to flush the state when aborted</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/7d0bbaaf2ce3e075d1989f9c176b1c2fa04ec0b9"><code>7d0bbaa</code></a>
+    Enabled delayed request submission integration test for HTTP/1.1
+    transport</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/98668730450827de0d447523c8b878c81fd8e517"><code>9866873</code></a>
+    Disbled test case failing intermittently in CI and local envs</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/e32b9a3b4778e50bd2a9878d57fa7737ba1a203a"><code>e32b9a3</code></a>
+    Issue <a
+    href="https://redirect.github.com/apache/httpcomponents-core/issues/1549">#1549</a>:
+    HttpRequester: #execute fails to propagate exceptions thrown by ...</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/52116cecb4c2db0df947cf34a9aa7729f08d5132"><code>52116ce</code></a>
+    Consume inbound frames received on expired H2 streams</li>
+    <li><a
+    href="https://github.com/apache/httpcomponents-core/commit/544d565e30b051be464355c15878c152d15c6a6d"><code>544d565</code></a>
+    Do not count a reserved stream already locally reset as opened</li>
+    <li>Additional commits viewable in <a
+    href="https://github.com/apache/httpcomponents-core/compare/rel/v5.5...rel/v5.5.1">compare
+    view</a></li>
+    </ul>
+    </details>
+    <br />
+    
     
     Dependabot will resolve any conflicts with this PR as long as you don't
     alter it yourself. You can also trigger a rebase manually by commenting
@@ -59,17 +1067,22 @@ Date:   Thu Dec 31 11:33:16 2026 +0100
     that have been made to it
     - `@dependabot show <dependency name> ignore conditions` will show all
     of the ignore conditions of the specified dependency
-    - `@dependabot ignore this major version` will close this PR and stop
-    Dependabot creating any more for this major version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this minor version` will close this PR and stop
-    Dependabot creating any more for this minor version (unless you reopen
-    the PR or upgrade to it yourself)
-    - `@dependabot ignore this dependency` will close this PR and stop
-    Dependabot creating any more for this dependency (unless you reopen the
-    PR or upgrade to it yourself)
-    You can disable automated security fix PRs for this repo from the
-    [Security Alerts
-    page](https://github.com/opencast/opencast/network/alerts).
+    - `@dependabot ignore <dependency name> major version` will close this
+    group update PR and stop Dependabot creating any more for the specific
+    dependency's major version (unless you unignore this specific
+    dependency's major version or upgrade to it yourself)
+    - `@dependabot ignore <dependency name> minor version` will close this
+    group update PR and stop Dependabot creating any more for the specific
+    dependency's minor version (unless you unignore this specific
+    dependency's minor version or upgrade to it yourself)
+    - `@dependabot ignore <dependency name>` will close this group update PR
+    and stop Dependabot creating any more for the specific dependency
+    (unless you unignore this specific dependency or upgrade to it yourself)
+    - `@dependabot unignore <dependency name>` will remove all of the ignore
+    conditions of the specified dependency
+    - `@dependabot unignore <dependency name> <ignore condition>` will
+    remove the ignore condition of the specified dependency and ignore
+    conditions
+    
     
     </details>
